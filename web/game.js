@@ -320,11 +320,14 @@ class Arena {
       lightLine.position.y = 1.4 + row * 0.72;
       this.scene.add(lightLine);
     }
-    const crowdGeometry = new THREE.IcosahedronGeometry(0.13, 0);
-    const crowdMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, emissive: 0x111827, emissiveIntensity: 0.28 });
-    const crowd = new THREE.InstancedMesh(crowdGeometry, crowdMaterial, 840);
+    const crowdMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.76, emissive: 0x111827, emissiveIntensity: 0.22 });
+    const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86 });
+    const crowd = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.2, 0.36, 6), crowdMaterial, 840);
+    const heads = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.115, 0), skinMaterial, 840);
+    const arms = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.065, 0.3, 5), crowdMaterial, 1680);
     const person = new THREE.Object3D();
     const crowdColors = [0x62baff, 0x4295e5, 0xf3a76f, 0xffc15c, 0xe7f4ff, 0x8c73e6, 0x64d9b8];
+    const skinColors = [0xf3c8a2, 0xd79c73, 0x9b694e, 0xe7b18b];
     let spectator = 0;
     for (let row = 0; row < 6; row++) {
       for (let seat = 0; seat < 140; seat++) {
@@ -336,18 +339,34 @@ class Arena {
         const z = Math.abs(sine) > Math.abs(cosine)
           ? Math.sign(sine) * 12.38
           : sine * 12.38 / Math.abs(cosine);
-        person.position.set(x, 7.1 + row * 0.62, z);
-        person.scale.set(1.65, 1.5, 1.5);
+        const seatY = 7.1 + row * 0.62;
+        person.position.set(x, seatY + 0.18, z);
+        person.scale.set(1, 1, 1);
         person.rotation.y = -angle;
         person.updateMatrix();
         crowd.setMatrixAt(spectator, person.matrix);
         crowd.setColorAt(spectator, new THREE.Color(crowdColors[Math.floor(Math.random() * crowdColors.length)]));
+        person.position.y = seatY + 0.43;
+        person.updateMatrix();
+        heads.setMatrixAt(spectator, person.matrix);
+        heads.setColorAt(spectator, new THREE.Color(skinColors[Math.floor(Math.random() * skinColors.length)]));
+        for (const side of [-1, 1]) {
+          const armIndex = spectator * 2 + (side + 1) / 2;
+          const offset = new THREE.Vector3(side * 0.17, 0, 0).applyAxisAngle(new THREE.Vector3(0, 1, 0), -angle);
+          person.position.set(x + offset.x, seatY + 0.18, z + offset.z);
+          person.rotation.set(0, -angle, side * 0.28);
+          person.updateMatrix();
+          arms.setMatrixAt(armIndex, person.matrix);
+          arms.setColorAt(armIndex, new THREE.Color(crowdColors[Math.floor(Math.random() * crowdColors.length)]));
+        }
         spectator++;
       }
     }
-    crowd.instanceMatrix.needsUpdate = true;
-    if (crowd.instanceColor) crowd.instanceColor.needsUpdate = true;
-    this.scene.add(crowd);
+    for (const mesh of [crowd, heads, arms]) {
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+    this.scene.add(crowd, heads, arms);
     for (let i = 0; i < 10; i++) {
       const angle = i * Math.PI * 2 / 10;
       const spotlight = new THREE.SpotLight(0xbdeaff, 130, 48, 0.62, 0.45, 1.4);
@@ -1042,6 +1061,8 @@ class ParticlePool {
 class GameManager {
   constructor() {
     this.canvas = document.querySelector("#game");
+    this.minimap = document.querySelector("#minimap");
+    this.minimapContext = this.minimap.getContext("2d");
     this.scene = new THREE.Scene();
     this.scene.background = this.createSkyTexture();
     this.scene.fog = new THREE.Fog(0x6a8ca5, 65, 145);
@@ -1567,6 +1588,78 @@ class GameManager {
     document.querySelector("#final-menu").hidden = false;
   }
 
+  drawMinimap() {
+    if (this.minimap.offsetParent === null) return;
+    const context = this.minimapContext;
+    const left = 19, top = 19, width = 122, height = 82;
+    const mapX = x => left + (x + ARENA.halfX) / (ARENA.halfX * 2) * width;
+    const mapY = z => top + (z + ARENA.halfZ) / (ARENA.halfZ * 2) * height;
+
+    context.clearRect(0, 0, this.minimap.width, this.minimap.height);
+    context.fillStyle = "#123c32";
+    context.fillRect(left, top, width, height);
+    context.fillStyle = "#ffffff0b";
+    context.fillRect(left, top, width / 2, height);
+    context.strokeStyle = "#c5f5e1b8";
+    context.lineWidth = 1;
+    context.strokeRect(left, top, width, height);
+    context.beginPath();
+    context.moveTo(left + width / 2, top);
+    context.lineTo(left + width / 2, top + height);
+    context.stroke();
+    context.beginPath();
+    context.arc(left + width / 2, top + height / 2, 8, 0, Math.PI * 2);
+    context.stroke();
+    context.fillStyle = "#168cff";
+    context.fillRect(left - 5, top + height / 2 - 10, 5, 20);
+    context.fillStyle = "#ff853b";
+    context.fillRect(left + width, top + height / 2 - 10, 5, 20);
+
+    for (const pad of this.pads) {
+      if (!pad.active) continue;
+      const locationX = mapX(pad.mesh.position.x);
+      const locationY = mapY(pad.mesh.position.z);
+      context.beginPath();
+      context.arc(locationX, locationY, pad.large ? 2.5 : 1.5, 0, Math.PI * 2);
+      context.fillStyle = pad.large ? "#ffb747" : "#7ceaff";
+      context.fill();
+    }
+
+    const drawCar = (car, color) => {
+      const locationX = mapX(car.body.position.x);
+      const locationY = mapY(car.body.position.z);
+      const forward = car.getForward();
+      context.save();
+      context.translate(locationX, locationY);
+      context.rotate(Math.atan2(forward.z, forward.x));
+      context.beginPath();
+      context.moveTo(6, 0);
+      context.lineTo(-4, -3.6);
+      context.lineTo(-2.2, 0);
+      context.lineTo(-4, 3.6);
+      context.closePath();
+      context.fillStyle = color;
+      context.fill();
+      context.strokeStyle = "#ffffff";
+      context.lineWidth = 0.8;
+      context.stroke();
+      context.restore();
+    };
+    drawCar(this.opponent, "#42aaff");
+    drawCar(this.player, "#ff8e42");
+
+    const ball = this.ball.body.position;
+    const ballX = mapX(ball.x);
+    const ballY = mapY(ball.z);
+    context.beginPath();
+    context.arc(ballX, ballY, 2.2 + clamp(ball.y - 1, 0, 5) * 0.36, 0, Math.PI * 2);
+    context.fillStyle = "#ffffff";
+    context.shadowColor = "#8eeeff";
+    context.shadowBlur = 7;
+    context.fill();
+    context.shadowBlur = 0;
+  }
+
   syncScore() {
     document.querySelector("#blue-score").textContent = this.scores.blue;
     document.querySelector("#orange-score").textContent = this.scores.orange;
@@ -1586,6 +1679,7 @@ class GameManager {
       clock.textContent = this.formatTime(this.remaining);
       clock.classList.remove("overtime");
     }
+    this.drawMinimap();
   }
 
   formatTime(seconds) {

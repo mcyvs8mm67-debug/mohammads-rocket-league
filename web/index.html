@@ -39,6 +39,7 @@
     #match-time.overtime { color: #ffd84a; }
     #team-labels { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; color: #c3d6e8; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     #team-labels span:first-child { color: var(--blue); } #team-labels span:last-child { color: var(--orange); }
+    #minimap { position: absolute; top: max(18px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); width: 160px; height: 120px; border: 1px solid #a9d8f355; border-radius: 12px; background: #071323d9; box-shadow: 0 8px 26px #0006; }
     #boost-panel { position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); width: 124px; height: 124px; display: grid; place-items: center; }
     #boost-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#ffbd43 calc(var(--boost, 100) * 1%), #ffffff1a 0); filter: drop-shadow(0 0 15px #ff9a4c88); }
     #boost-ring::after { content: ""; position: absolute; inset: 8px; border-radius: inherit; background: #071323ed; border: 1px solid #ffffff24; }
@@ -106,6 +107,7 @@
       .score { font-size: 25px; }
       #match-time { font-size: 18px; }
       #team-labels { top: 68px; font-size: 9px; }
+      #minimap { display: none; }
       #boost-panel { width: 98px; height: 98px; right: 16px; bottom: 16px; }
       #boost-value { font-size: 31px; }
       #boost-label { bottom: 18px; font-size: 8px; }
@@ -144,6 +146,7 @@
         <span class="score orange" id="orange-score">0</span>
       </div>
       <div id="team-labels"><span>Blue · AI</span><span>Orange · You</span></div>
+      <canvas id="minimap" width="160" height="120" role="img" aria-label="Match minimap showing cars, ball, goals, and active boost pads"></canvas>
       <div id="boost-panel"><div id="boost-ring"></div><strong id="boost-value">100</strong><span id="boost-label">BOOST</span></div>
       <div id="callouts"></div>
       <div id="toast"></div>
