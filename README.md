@@ -14,7 +14,7 @@ Then open `http://localhost:8000`. Use a local server rather than a `file://` UR
 
 **Controls:** After the kickoff countdown, W accelerates, S reverses, A and D steer, Space jumps (press again in the air to dodge), Shift or right mouse button boosts, Q / E rolls in the air, C / Tab switches camera modes, Escape pauses, and R restarts. On touchscreens, use the on-screen drive, jump, boost, and camera buttons.
 
-The browser game includes original procedural 3D car and ball models, a lit stadium with instanced low-poly spectators, a live desktop minimap for the cars, ball, goals, and active boost pads, a configurable match menu, an AI opponent, kickoff countdown, boost pads, ball/car camera modes, score and match timer, overtime, goal effects, synthesized audio, shot/save callouts, and a post-match summary.
+The browser game includes original procedural 3D car and ball models with sky-based reflections, a subtly textured pitch, a lit stadium with instanced low-poly spectators, a live desktop minimap for the cars, ball, goals, and active boost pads, a configurable match menu, an AI opponent, kickoff countdown, boost pads, ball/car camera modes, score and match timer, overtime, goal effects, synthesized audio, shot/save callouts, and a post-match summary.
 
 ## Open the Unity project
 

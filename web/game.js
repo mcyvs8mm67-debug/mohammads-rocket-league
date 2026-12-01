@@ -145,10 +145,11 @@ class Arena {
     this.scene = scene;
     this.world = world;
     this.groundMaterial = groundMaterial;
+    const turfTexture = this.createTurfTexture();
     this.materials = {
       floor: new THREE.MeshStandardMaterial({ color: 0x123928, roughness: 0.82, metalness: 0.12 }),
-      turfA: new THREE.MeshStandardMaterial({ color: 0x164b35, roughness: 0.8 }),
-      turfB: new THREE.MeshStandardMaterial({ color: 0x1b593c, roughness: 0.8 }),
+      turfA: new THREE.MeshStandardMaterial({ color: 0x164b35, map: turfTexture, bumpMap: turfTexture, bumpScale: 0.018, roughness: 0.88 }),
+      turfB: new THREE.MeshStandardMaterial({ color: 0x1b593c, map: turfTexture, bumpMap: turfTexture, bumpScale: 0.018, roughness: 0.88 }),
       white: new THREE.MeshStandardMaterial({ color: 0xc5f5e1, emissive: 0x16362a, roughness: 0.55 }),
       wall: new THREE.MeshStandardMaterial({ color: 0x20384f, emissive: 0x10233a, emissiveIntensity: 0.52, metalness: 0.45, roughness: 0.32 }),
       blue: new THREE.MeshStandardMaterial({ color: 0x167cff, emissive: 0x087dff, emissiveIntensity: 2.2, metalness: 0.25, roughness: 0.26 }),
@@ -160,6 +161,34 @@ class Arena {
     this.buildWalls();
     this.buildGoals();
     this.buildStadium();
+  }
+
+  createTurfTexture() {
+    const size = 256;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
+    const image = context.createImageData(size, size);
+    let seed = 8113;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let pixel = 0; pixel < image.data.length; pixel += 4) {
+      const shade = 214 + Math.floor(random() * 35) - (random() < 0.035 ? 34 : 0);
+      image.data[pixel] = shade;
+      image.data[pixel + 1] = shade;
+      image.data[pixel + 2] = shade;
+      image.data[pixel + 3] = 255;
+    }
+    context.putImageData(image, 0, 0);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(2, 8);
+    return texture;
   }
 
   staticBox(position, halfExtents, material, options = {}) {
@@ -1065,6 +1094,8 @@ class GameManager {
     this.minimapContext = this.minimap.getContext("2d");
     this.scene = new THREE.Scene();
     this.scene.background = this.createSkyTexture();
+    this.scene.environment = this.scene.background;
+    this.scene.environmentIntensity = 0.45;
     this.scene.fog = new THREE.Fog(0x6a8ca5, 65, 145);
     this.camera = new THREE.PerspectiveCamera(63, innerWidth / innerHeight, 0.1, 180);
     this.camera.position.set(0, 8, 15);
