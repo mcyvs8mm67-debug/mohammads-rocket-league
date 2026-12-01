@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050a17">
+  <meta name="description" content="Mohammad's Rocket League — an original 3D car-soccer game for the web.">
+  <title>Mohammad's Rocket League</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --blue: #39a9ff;
+      --orange: #ff8a36;
+      --glass: #071323c9;
+      --line: #9dc9f638;
+    }
+    * { box-sizing: border-box; }
+    html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050a17; }
+    button, select { font: inherit; }
+    button { color: #eef7ff; cursor: pointer; }
+    #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 48%, #020614aa 100%); }
+    #speed-lines { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .25s; background: repeating-conic-gradient(from 2deg at 50% 50%, transparent 0deg 7deg, #93d6ff18 7.3deg 7.6deg, transparent 8deg 14deg); mask-image: radial-gradient(ellipse at center, transparent 0 42%, #000 83%); }
+    #speed-lines.active { opacity: .8; }
+    .hud { position: absolute; inset: 0; pointer-events: none; }
+    .scoreboard { position: absolute; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 9px 18px; min-width: 220px; justify-content: center; background: var(--glass); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 26px #0006; backdrop-filter: blur(12px); }
+    .score { min-width: 28px; text-align: center; font-size: 30px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .score.blue { color: var(--blue); } .score.orange { color: var(--orange); }
+    #match-time { color: #edf7ff; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+    #match-time.overtime { color: #ffd84a; }
+    #team-labels { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; color: #c3d6e8; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    #team-labels span:first-child { color: var(--blue); } #team-labels span:last-child { color: var(--orange); }
+    #boost-panel { position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); width: 124px; height: 124px; display: grid; place-items: center; }
+    #boost-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#ffbd43 calc(var(--boost, 100) * 1%), #ffffff1a 0); filter: drop-shadow(0 0 15px #ff9a4c88); }
+    #boost-ring::after { content: ""; position: absolute; inset: 8px; border-radius: inherit; background: #071323ed; border: 1px solid #ffffff24; }
+    #boost-value { position: relative; z-index: 1; font-size: 38px; line-height: 1; font-weight: 950; font-variant-numeric: tabular-nums; }
+    #boost-label { position: absolute; z-index: 1; bottom: 23px; color: #a9bfd3; font-size: 10px; letter-spacing: .17em; font-weight: 800; }
+    #boost-panel.low #boost-ring { filter: drop-shadow(0 0 14px #ff553c); }
+    #callouts { position: absolute; top: 104px; right: max(20px, env(safe-area-inset-right)); display: grid; gap: 8px; justify-items: end; }
+    .callout { padding: 8px 12px; border: 1px solid #e8f7ff44; border-radius: 8px; background: #09182bd9; font-size: 12px; font-weight: 800; animation: callout-in .2s ease-out, fade-away .3s ease-in 2.3s forwards; }
+    @keyframes callout-in { from { transform: translateX(14px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes fade-away { to { opacity: 0; transform: translateY(-8px); } }
+    #countdown { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: clamp(72px, 16vw, 170px); font-weight: 1000; font-style: italic; text-shadow: 0 0 45px #60baffaa, 0 6px 25px #000; pointer-events: none; }
+    #goal-banner { position: absolute; top: 24%; left: 50%; transform: translate(-50%, -10px) scale(.8); opacity: 0; text-align: center; transition: .25s; pointer-events: none; }
+    #goal-banner.visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    #goal-title { color: #fff; font-size: clamp(56px, 12vw, 124px); line-height: .9; font-weight: 1000; font-style: italic; letter-spacing: -.06em; text-shadow: 0 0 35px #ffb84c, 0 7px 25px #000; }
+    #goal-detail { margin-top: 12px; color: #fff; font-size: 14px; font-weight: 800; text-shadow: 0 2px 8px #000; letter-spacing: .08em; }
+    #toast { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 99px; border: 1px solid #ffffff33; color: #e9f8ff; background: #061324d9; font-size: 12px; font-weight: 800; opacity: 0; transition: opacity .15s; }
+    #toast.visible { opacity: 1; }
+    .panel-wrap { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 18px; background: #0207119c; backdrop-filter: blur(8px); }
+    .panel-wrap[hidden] { display: none; }
+    .panel { width: min(460px, 100%); padding: clamp(24px, 5vw, 38px); border: 1px solid #a6d9ff44; border-radius: 20px; background: linear-gradient(145deg, #0d2038f5, #07111ff5); box-shadow: 0 24px 80px #000a, inset 0 1px #ffffff18; }
+    .eyebrow { color: #7bc8ff; font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; color: #f5fbff; font-size: clamp(30px, 7vw, 48px); line-height: .98; letter-spacing: -.055em; }
+    .subtitle { margin: 0 0 22px; color: #a6bdd3; font-size: 14px; line-height: 1.55; }
+    .settings { display: grid; gap: 13px; margin: 20px 0 24px; }
+    .settings label { display: grid; gap: 7px; color: #b7cce0; font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    select { width: 100%; padding: 11px 12px; color: #f3f8ff; border: 1px solid #a5c4dd3b; border-radius: 9px; background: #10233a; }
+    .primary, .secondary { width: 100%; border: 0; border-radius: 10px; padding: 13px 15px; font-weight: 900; letter-spacing: .04em; }
+    .primary { color: #071323; background: linear-gradient(100deg, #65c5ff, #90f4ec); box-shadow: 0 7px 24px #48baff40; }
+    .primary:hover { filter: brightness(1.08); }
+    .secondary { margin-top: 10px; border: 1px solid #b0d7f33c; background: #ffffff0a; }
+    .secondary:hover { background: #ffffff18; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 14px; margin: 18px 0; color: #a9bfd3; font-size: 11px; }
+    kbd { display: inline-block; min-width: 21px; padding: 2px 5px; border: 1px solid #c9e8ff40; border-bottom-width: 2px; border-radius: 5px; color: #eaf5ff; background: #d7efff10; text-align: center; font: 800 10px inherit; }
+    #final-title { margin-bottom: 6px; }
+    #final-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0; }
+    .stat { padding: 12px 8px; text-align: center; border-radius: 9px; background: #ffffff0b; border: 1px solid #ffffff1b; }
+    .stat strong { display: block; font-size: 22px; color: #fff; }
+    .stat span { color: #a9bfd3; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    #module-error { display: none; position: absolute; inset: 0; z-index: 20; padding: 30px; place-items: center; text-align: center; color: white; background: #071323; }
+    #module-error.visible { display: grid; }
+    #touch-controls { position: absolute; inset: 0; z-index: 3; display: block; pointer-events: none; touch-action: none; }
+    .touch-cluster { position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); display: grid; gap: 8px; pointer-events: auto; }
+    #drive-instructions { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: max(142px, calc(env(safe-area-inset-bottom) + 142px)); width: min(190px, calc(100vw - 32px)); padding: 7px 10px; border: 1px solid #d5edff33; border-radius: 8px; color: #e5f4ff; background: #07182ac9; font-size: 10px; font-weight: 800; letter-spacing: .04em; pointer-events: none; }
+    #touch-drive { left: max(16px, env(safe-area-inset-left)); grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(2, 54px); }
+    #touch-actions { right: max(16px, env(safe-area-inset-right)); bottom: max(130px, calc(env(safe-area-inset-bottom) + 130px)); grid-template-columns: repeat(2, 62px); align-items: end; }
+    .touch-button { display: grid; place-items: center; border: 1px solid #d5edff66; border-radius: 16px; color: #f5fbff; background: #07182ac9; box-shadow: inset 0 1px #ffffff20, 0 5px 16px #0007; font-size: 11px; font-weight: 900; letter-spacing: .04em; user-select: none; -webkit-user-select: none; touch-action: none; opacity: .8; }
+    .touch-button.active { transform: scale(.94); background: #36aaffbb; }
+    .touch-button[data-action="boost"] { color: #ffce75; border-color: #ffb84c99; }
+    .touch-button[data-action="jump"] { color: #9de7ff; border-color: #5ccfffaa; }
+    .touch-button[data-action="camera"] { color: #d3b7ff; border-color: #bd8cff88; }
+    #touch-drive [data-key="KeyW"] { grid-column: 2; grid-row: 1; }
+    #touch-drive [data-key="KeyA"] { grid-column: 1; grid-row: 2; }
+    #touch-drive [data-key="KeyS"] { grid-column: 2; grid-row: 2; }
+    #touch-drive [data-key="KeyD"] { grid-column: 3; grid-row: 2; }
+    @media (pointer: coarse), (max-width: 760px) {
+      .touch-button { min-width: 54px; min-height: 54px; border-radius: 50%; }
+      #touch-actions { gap: 7px; }
+    }
+    @media (max-width: 620px) {
+      .panel-wrap { padding: 10px; }
+      .panel { padding: 20px; max-height: calc(100dvh - 20px); overflow-y: auto; }
+      h1 { font-size: clamp(24px, 9vw, 38px); }
+      .subtitle { font-size: 13px; }
+      .scoreboard { min-width: 194px; gap: 12px; padding: 8px 13px; }
+      .score { font-size: 25px; }
+      #match-time { font-size: 18px; }
+      #team-labels { top: 68px; font-size: 9px; }
+      #boost-panel { width: 98px; height: 98px; right: 16px; bottom: 16px; }
+      #boost-value { font-size: 31px; }
+      #boost-label { bottom: 18px; font-size: 8px; }
+      #callouts { top: 92px; }
+      .controls { font-size: 10px; }
+      #touch-drive { left: 8px; bottom: max(8px, env(safe-area-inset-bottom)); grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 6px; }
+      #touch-actions { right: 4px; bottom: max(104px, calc(env(safe-area-inset-bottom) + 104px)); grid-template-columns: repeat(2, 42px); gap: 6px; }
+      .touch-button { min-width: 42px; min-height: 42px; font-size: 9px; }
+      #drive-instructions { left: 8px; bottom: max(225px, calc(env(safe-area-inset-bottom) + 225px)); width: min(120px, calc(100vw - 16px)); font-size: 9px; }
+      #boost-panel { right: 4px; bottom: max(8px, env(safe-area-inset-bottom)); width: 64px; height: 64px; }
+      #boost-ring::after { inset: 5px; }
+      #boost-value { font-size: 19px; }
+      #boost-label { bottom: 12px; font-size: 6px; }
+    }
+    @media (max-width: 205px) {
+      #touch-drive { left: 6px; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(2, 34px); gap: 5px; }
+      #touch-actions { right: 4px; bottom: max(90px, calc(env(safe-area-inset-bottom) + 90px)); grid-template-columns: repeat(2, 34px); gap: 5px; }
+      .touch-button { min-width: 34px; min-height: 34px; font-size: 8px; }
+      #drive-instructions { left: 6px; bottom: max(180px, calc(env(safe-area-inset-bottom) + 180px)); width: min(88px, calc(100vw - 12px)); font-size: 8px; }
+      #boost-panel { right: 4px; bottom: max(8px, env(safe-area-inset-bottom)); width: 52px; height: 52px; }
+      #boost-ring::after { inset: 4px; }
+      #boost-value { font-size: 15px; }
+      #boost-label { bottom: 9px; font-size: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <canvas id="game" tabindex="0" aria-label="3D car soccer game arena"></canvas>
+    <div id="speed-lines"></div>
+    <div id="vignette"></div>
+    <section class="hud" aria-live="polite">
+      <div class="scoreboard">
+        <span class="score blue" id="blue-score">0</span>
+        <span id="match-time">5:00</span>
+        <span class="score orange" id="orange-score">0</span>
+      </div>
+      <div id="team-labels"><span>Blue · AI</span><span>Orange · You</span></div>
+      <div id="boost-panel"><div id="boost-ring"></div><strong id="boost-value">100</strong><span id="boost-label">BOOST</span></div>
+      <div id="callouts"></div>
+      <div id="toast"></div>
+      <div id="countdown"></div>
+      <div id="goal-banner"><div id="goal-title">GOAL!</div><div id="goal-detail"></div></div>
+    </section>
+    <div id="touch-controls" aria-label="Touch controls">
+      <div id="drive-instructions">W accelerate · S reverse · A/D steer</div>
+      <div class="touch-cluster" id="touch-drive" aria-label="Drive and steer">
+        <button class="touch-button" type="button" data-key="KeyW" aria-label="Accelerate">▲</button>
+        <button class="touch-button" type="button" data-key="KeyA" aria-label="Steer left">◀</button>
+        <button class="touch-button" type="button" data-key="KeyS" aria-label="Reverse">▼</button>
+        <button class="touch-button" type="button" data-key="KeyD" aria-label="Steer right">▶</button>
+      </div>
+      <div class="touch-cluster" id="touch-actions" aria-label="Action controls">
+        <button class="touch-button" type="button" data-action="jump" aria-label="Jump and dodge">JUMP</button>
+        <button class="touch-button" type="button" data-action="boost" aria-label="Boost">BOOST</button>
+        <button class="touch-button" type="button" data-action="camera" aria-label="Toggle camera">CAM</button>
+      </div>
+    </div>
+
+    <section class="panel-wrap" id="menu">
+      <div class="panel">
+        <div class="eyebrow">Original 3D car soccer</div>
+        <h1>MOHAMMAD'S<br>ROCKET LEAGUE</h1>
+        <p class="subtitle">Hit the pitch, outplay the blue bot, and put the ball in the orange goal. Boost, jump, dodge, and grab pads to keep the pressure on.</p>
+        <div class="settings">
+          <label>Match length
+            <select id="duration">
+              <option value="180">3 minutes</option>
+              <option value="300" selected>5 minutes</option>
+              <option value="480">8 minutes</option>
+            </select>
+          </label>
+          <label>AI difficulty
+            <select id="difficulty">
+              <option value="rookie">Rookie</option>
+              <option value="pro" selected>Pro</option>
+              <option value="allstar">All-Star</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" id="start-button">START MATCH</button>
+        <p class="subtitle" style="margin:15px 0 0;font-size:11px">After the 3-2-1 countdown says GO: hold W to drive, A/D to steer, S to reverse. Shift boosts; Space jumps. Click game window to focus, or use the on-screen controls.</p>
+      </div>
+    </section>
+
+    <section class="panel-wrap" id="pause-menu" hidden>
+      <div class="panel">
+        <div class="eyebrow">Match paused</div>
+        <h1>TAKE A BREATHER</h1>
+        <div class="controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive / steer</span>
+          <span><kbd>SPACE</kbd> Jump / dodge</span>
+          <span><kbd>SHIFT</kbd> Boost · <kbd>RMB</kbd> Boost</span>
+          <span><kbd>C</kbd> Toggle ball / car cam</span>
+          <span><kbd>Q</kbd><kbd>E</kbd> Air roll</span>
+          <span><kbd>ESC</kbd> Resume</span>
+        </div>
+        <button class="primary" id="resume-button">RESUME</button>
+        <button class="secondary" id="restart-button">RESTART MATCH</button>
+        <button class="secondary" id="menu-button">RETURN TO MENU</button>
+      </div>
+    </section>
+
+    <section class="panel-wrap" id="final-menu" hidden>
+      <div class="panel">
+        <div class="eyebrow">Final whistle</div>
+        <h1 id="final-title">MATCH OVER</h1>
+        <p class="subtitle" id="final-subtitle"></p>
+        <div id="final-stats">
+          <div class="stat"><strong id="stat-goals">0</strong><span>Goals</span></div>
+          <div class="stat"><strong id="stat-shots">0</strong><span>Shots</span></div>
+          <div class="stat"><strong id="stat-saves">0</strong><span>Saves</span></div>
+        </div>
+        <button class="primary" id="play-again-button">PLAY AGAIN</button>
+        <button class="secondary" id="final-menu-button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="module-error">
+      <div><h2>Could not load the 3D game</h2><p id="module-error-text">Check your internet connection and open this page from a local web server (not file://).</p></div>
+    </section>
+  </main>
+  <script>
+    window.addEventListener("error", event => {
+      if (event.target instanceof HTMLScriptElement && event.target.src.includes("/game.js")) {
+        document.querySelector("#module-error").classList.add("visible");
+        document.querySelector("#module-error-text").textContent = event.message || "A module failed to load.";
+      }
+    }, true);
+  </script>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
