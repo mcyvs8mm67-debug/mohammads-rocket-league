@@ -389,7 +389,9 @@ function emitParticle(origin,color=0xd0d0d0,force=1){for(let n=0;n<4;n++){const 
 // -----------------------------------------------------------------------------
 const modes=[{name:'ECO',mph:38,accel:8.2},{name:'SPORT',mph:78,accel:13.5},{name:'500 MPH MODDED',mph:500,accel:42}];let modeIndex=1,traction=true,cameraMode=0,lightsOn=true,soundOn=true,paused=false,started=false,crashed=false,crashTimer=0,slowMo=1,score=0,best=Number(saved.best||0),cash=Number(saved.cash||2500),trickCount=0,comboMult=1,comboClock=0,wheelieSeconds=0,stoppieSeconds=0,battery=100,boost=100,activeTrick='NONE',trickClock=0,trickJustPressed=false,activeEvent=null,eventTime=0,eventGate=0,assist=Number(saved.assist??65)/100,volume=Number(saved.volume??65)/100;
 const keys=Object.create(null),pressed=Object.create(null);let yaw=0,wheelieAngle=0,wheelieVel=0,stoppieAngle=0,stoppieVel=0,vertical=0,airTime=0,grounded=true,roll=0,pitch=0,airSpin=0;
-const bikePos=new THREE.Vector3(0,0,-8),velocity=new THREE.Vector3(),forward=new THREE.Vector3(0,0,1),cameraShake= new THREE.Vector3();let lastFrame=performance.now(),lastNearMiss=0,stuntTimer=0;
+const bikePos=new THREE.Vector3(0,0,-8),velocity=new THREE.Vector3(),forward=new THREE.Vector3(0,0,1),cameraShake= new THREE.Vector3();
+// Physical suspension travel and independent wheel angular velocity state.
+let frontTravel=0,rearTravel=0,frontTravelVel=0,rearTravelVel=0,frontWheelOmega=0,rearWheelOmega=0,physicsLastSpeed=0;let lastFrame=performance.now(),lastNearMiss=0,stuntTimer=0;
 function persist(){storage.write({bikeIndex,frame:custom.frame,hub:custom.hub,rim:custom.rim,glow:custom.glow,helmet:custom.helmet,outfit:custom.outfit,voltage:custom.voltage,torque:custom.torque,brake:custom.brake,balance:custom.balance,best,cash,assist:assist*100,volume:volume*100,fov:camera.fov});}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1500);}
 function saveScore(){best=Math.max(best,score);$('bestScore').textContent=String(best).padStart(6,'0');persist();}
@@ -402,7 +404,7 @@ let returnToPause=false;function openModal(id){returnToPause=paused&&$('pauseMod
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));}
 function openPause(){if(!started||crashed)return;paused=true;closeModals();$('pauseModal').classList.add('show');$('pauseStats').textContent='Session score: '+score.toLocaleString()+' · Best: '+best.toLocaleString()+' · Tricks: '+trickCount;}
 function resume(){closeModals();paused=false;}
-function resetBike(){bikePos.set(0,0,-8);velocity.set(0,0,0);yaw=0;wheelieAngle=wheelieVel=stoppieAngle=stoppieVel=vertical=pitch=roll=airSpin=airTime=0;grounded=true;crashed=false;slowMo=1;crashTimer=0;bike.visible=true;riderParts.torso.rotation.set(0,0,0);$('crashBanner').classList.remove('show');toast('BACK ON THE BIKE');}
+function resetBike(){bikePos.set(0,0,-8);velocity.set(0,0,0);yaw=0;wheelieAngle=wheelieVel=stoppieAngle=stoppieVel=vertical=pitch=roll=airSpin=airTime=0;grounded=true;crashed=false;frontTravel=rearTravel=frontTravelVel=rearTravelVel=frontWheelOmega=rearWheelOmega=physicsLastSpeed=0;slowMo=1;crashTimer=0;bike.visible=true;riderParts.torso.rotation.set(0,0,0);$('crashBanner').classList.remove('show');toast('BACK ON THE BIKE');}
 function bail(reason){if(crashed)return;crashed=true;crashTimer=0;slowMo=.24;comboMult=1;comboClock=0;activeTrick='BAIL';$('activeTrick').textContent='BAIL';$('crashBanner').classList.add('show');toast(reason||'BIKE DOWN');for(let i=0;i<24;i++)emitParticle(bikePos,0xff9a46,3);}
 
 // -----------------------------------------------------------------------------
@@ -476,7 +478,32 @@ function updateCamera(dt,now){
  camera.fov=innerWidth<700?38:34;camera.updateProjectionMatrix();
  camera.position.lerp(desired,1-Math.exp(-dt*(crashed?8:7.5)));camera.lookAt(target);
 }
-function updateBikeVisual(dt,now,steer){bike.position.copy(bikePos);bike.rotation.order='YXZ';bike.rotation.set(crashed?1.3:(grounded?-(wheelieAngle-stoppieAngle):pitch),yaw+(grounded?0:airSpin*.08),crashed?Math.sin(now*.02)*.5:(grounded?-steer*.13:roll));for(const w of wheelGroups)w.rotation.x+=velocity.length()*dt/.54;updateRider(dt);if(underglow)underglow.intensity=crashed?0:(lightsOn?2:1.2);if(headlight)headlight.intensity=lightsOn?38:10;}
+function updateBikeVisual(dt,now,steer){
+ // Independent front/rear spring-damper suspension reacts to braking, drive,
+ // landing impact and road vibration rather than simply bobbing the whole bike.
+ const speed=velocity.dot(forward),longitudinalAccel=(speed-physicsLastSpeed)/Math.max(dt,.001);physicsLastSpeed=speed;
+ const frontLoad=THREE.MathUtils.clamp(-longitudinalAccel*.010+stoppieAngle*.16+(grounded?0:Math.max(0,-velocity.y)*.004),-.035,.19);
+ const rearLoad=THREE.MathUtils.clamp(longitudinalAccel*.008+wheelieAngle*.10+(grounded?0:Math.max(0,-velocity.y)*.003),-.025,.16);
+ const roadBuzz=grounded?(Math.sin(now*.018+bikePos.z*.7)*.008+Math.sin(now*.031+bikePos.z*1.4)*.004):0;
+ const spring=(value,rate,target,k,damping)=>{rate+=(target-value)*k*dt;rate*=Math.exp(-damping*dt);value+=rate*dt;return [value,rate];};
+ [frontTravel,frontTravelVel]=spring(frontTravel,frontTravelVel,frontLoad+roadBuzz,72,13);
+ [rearTravel,rearTravelVel]=spring(rearTravel,rearTravelVel,rearLoad+roadBuzz*.8,64,12);
+ frontTravel=THREE.MathUtils.clamp(frontTravel,-.025,.20);rearTravel=THREE.MathUtils.clamp(rearTravel,-.02,.17);
+ if(wheelGroups[0])wheelGroups[0].position.y=.57-rearTravel;
+ if(wheelGroups[1])wheelGroups[1].position.y=.57-frontTravel;
+ // Motor torque drives the rear wheel; the front wheel free-rolls at road speed.
+ const wheelRadius=.57,throttleNow=keys.KeyD||keys.ArrowRight,brakeNow=keys.KeyA||keys.ArrowLeft;
+ const driveTorque=throttleNow&&battery>0?(boost>0&&(keys.ShiftLeft||keys.ShiftRight)?24:16):0;
+ rearWheelOmega+=(driveTorque/1.7-rearWheelOmega*.45)*dt;
+ const targetOmega=speed/wheelRadius;
+ rearWheelOmega=THREE.MathUtils.damp(rearWheelOmega,targetOmega+(driveTorque?Math.min(5,driveTorque*.08):0),driveTorque?2.2:7,dt);
+ frontWheelOmega=THREE.MathUtils.damp(frontWheelOmega,targetOmega,9,dt);
+ if(brakeNow){rearWheelOmega=THREE.MathUtils.damp(rearWheelOmega,0,3.8,dt);frontWheelOmega=THREE.MathUtils.damp(frontWheelOmega,0,4.5,dt);}
+ bike.position.copy(bikePos);bike.rotation.order='YXZ';bike.rotation.set(crashed?1.3:(grounded?-(wheelieAngle-stoppieAngle):pitch),yaw+(grounded?0:airSpin*.08),crashed?Math.sin(now*.02)*.5:(grounded?-steer*.13:roll));
+ if(wheelGroups[0])wheelGroups[0].rotation.x+=rearWheelOmega*dt;
+ if(wheelGroups[1])wheelGroups[1].rotation.x+=frontWheelOmega*dt;
+ updateRider(dt);if(underglow)underglow.intensity=crashed?0:(lightsOn?2:1.2);if(headlight)headlight.intensity=lightsOn?38:10;
+}
 function updateUI(horizontal){$('speed').innerHTML=Math.round(horizontal*2.23694)+' <small>MPH</small>';$('cash').textContent='$'+cash.toLocaleString();$('batteryText').textContent=Math.round(battery)+'%';$('batteryGauge').style.width=battery+'%';$('boostText').textContent=Math.round(boost)+'%';$('boostGauge').style.width=boost+'%';$('angleText').textContent=Math.round(wheelieAngle*180/Math.PI)+'°';$('modeText').textContent=modes[modeIndex].name;$('tcText').textContent=traction?'ON':'OFF';$('comboTop').textContent='x'+comboMult.toFixed(1);}
 function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(!started){bike.position.set(0,.05,0);bike.rotation.y=0;camera.position.lerp(new THREE.Vector3(6.25,3.35,0),.06);camera.lookAt(0,1.3,0);}renderer.render(scene,camera);return;}
  if(crashed){crashTimer+=dt;if(crashTimer>3.2){crashed=false;resetBike();}dt*=slowMo;}
