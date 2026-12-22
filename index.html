@@ -485,9 +485,9 @@ async function attachGLBRider(){
  avatar.position.set(0,.55,-.18);avatar.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  bike.add(avatar);activeGlbRider=avatar;
  if(riderRoot)riderRoot.visible=false;
+ if(glbRiderMixer)glbRiderMixer.stopAllAction();
  glbRiderMixer=new THREE.AnimationMixer(avatar);glbRiderAction=null;glbRiderActionName='';
  setGLBRiderAnimation('ride');
- bike.children.forEach(child=>{if(child!==activeGlbBike&&child!==activeGlbRider&&child!==riderRoot&&!child.isLight&&child!==headlight?.target)child.visible=false;});
 }
 function setGLBRiderAnimation(mode){
  if(!glbRiderMixer||!riderGlbClips.length)return;
@@ -519,7 +519,7 @@ async function loadWorldGLBs(){
  results.forEach((r,i)=>{if(r.status==='fulfilled'){const [key,gltf]=r.value;assets[key]=gltf;console.info('[MOHAMMAD STUNTERS] Loaded world GLB:',key);}else console.warn('[MOHAMMAD STUNTERS] World GLB failed:',entries[i][0],r.reason);});
  let sceneryCount=0;
  if(assets.road){
-  for(let i=0;i<65;i++)addWorldLoopModel(assets.road.scene,0,-.08,-1152+i*36,18,0);
+  for(let i=0;i<39;i++)addWorldLoopModel(assets.road.scene,0,-.08,-1140+i*60,30,0);
   ground.visible=false;road.visible=false;worldRoadLoaded=true;sceneryCount++;
  }
  const buildings=[assets.warehouse,assets.factory,assets.office,assets.tower,assets.shop,assets.charger].filter(Boolean);
