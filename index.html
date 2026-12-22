@@ -555,7 +555,7 @@ async function loadWorldGLBs(){
  if(assets.ramp){
   ramps.forEach(r=>{
    const source=assets.ramp.scene,model=cloneWorldModel(source);
-   model.scale.set(r.w/2,r.len/2,r.len/2);model.position.set(r.x,0,r.z);glbWorldRoot.add(model);r.glbRamp=model;
+   model.scale.set(r.w/2,r.len/2,r.len/2);model.position.set(r.x,0,r.z);glbWorldRoot.add(model);r.glbRamp=model;worldGlbInstances.push({model,baseZ:r.z});
    if(r.mesh)r.mesh.visible=false;
   });
   sceneryCount++;
@@ -658,7 +658,7 @@ for(const id of ['fovSlider','volumeSlider','assistSlider'])$(id).addEventListen
 // -----------------------------------------------------------------------------
 // World helpers / physics / camera / events.
 // -----------------------------------------------------------------------------
-function terrainAt(x,z){let height=0;for(const r of ramps){const localZ=(z-r.z)*Math.cos(r.angle);if(Math.abs(x-r.x)<=r.w/2&&Math.abs(localZ)<=r.len/2){const h=(localZ+r.len/2)*Math.tan(r.angle);if(h>height)height=h;}}return height;}
+function terrainAt(x,z){let height=0;for(const r of ramps){const dz=((z-r.z+WORLD_GLB_LOOP/2)%WORLD_GLB_LOOP+WORLD_GLB_LOOP)%WORLD_GLB_LOOP-WORLD_GLB_LOOP/2;const localZ=dz*Math.cos(r.angle);if(Math.abs(x-r.x)<=r.w/2&&Math.abs(localZ)<=r.len/2){const h=(localZ+r.len/2)*Math.tan(r.angle);if(h>height)height=h;}}return height;}
 function terrainSlope(x,z){return (terrainAt(x,z+.5)-terrainAt(x,z-.5));}
 function updateTraffic(dt){for(const car of traffic){const rel=car.group.position.z-bikePos.z;car.group.position.z+=car.speed*dt;if(car.group.position.z-bikePos.z>145)car.group.position.z=bikePos.z-440-Math.random()*80;car.nearCooldown=Math.max(0,car.nearCooldown-dt);const dx=car.group.position.x-bikePos.x,dz=car.group.position.z-bikePos.z,dist=Math.hypot(dx,dz);if(Math.abs(dz)<3.0&&Math.abs(dx)<2.05&&bikePos.y<1.7&&!crashed){bail('TRAFFIC COLLISION');honk();}else if(dist<5.3&&dist>2.8&&car.nearCooldown===0&&Math.abs(dz)<4){car.nearCooldown=3;award(140,'TRAFFIC GRAZE');honk();}else if(dist<8&&Math.abs(dz)<2&&!car.honked){car.honked=true;honk();setTimeout(()=>car.honked=false,1800);}}}
 function doLand(){if(airTime>.22){const safe=Math.abs(pitch)<.95&&Math.abs(roll)<.95;if(safe){const points=Math.round(airTime*125+Math.abs(pitch)*90+Math.abs(roll)*65+Math.abs(airSpin)*55);award(Math.max(80,points),'CLEAN LANDING');if(activeEvent==='air'&&airTime>=2.5)finishEvent(true,'Big Air completed — '+airTime.toFixed(1)+' seconds airborne.');}else bail('BAD LANDING');}airTime=0;pitch=roll=airSpin=0;}
