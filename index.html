@@ -11,6 +11,17 @@
 details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245px;pointer-events:auto;background:#08111cdb;border:1px solid #ffffff22;border-radius:11px;padding:8px 10px;color:#aebbc6;font-size:9px}details summary{cursor:pointer;font-weight:900;letter-spacing:.12em;color:var(--lime)}details .controls-list{margin-top:7px;columns:1}
 @media(max-width:760px){.top{top:8px;left:9px;right:9px}.brand{font-size:16px}.kicker{font-size:7px}.metric{min-width:51px;padding:6px 6px}.metric label{font-size:7px}.metric b{font-size:12px}.metric.speed{min-width:74px}.metric.speed b{font-size:21px}.nav{top:62px;left:9px}.nav button{padding:7px 8px;font-size:8px}.panel{top:102px;width:165px;padding:9px}.panel.left{left:9px}.panel.right{right:9px}.machine{font-size:14px}.muted{font-size:8px}.kv{font-size:8px;margin-top:6px}.btnrow button{font-size:8px;padding:7px 4px}.minimap{height:70px}.hint{display:none}.bottom{bottom:8px}.bottom button{font-size:8px;padding:7px 8px}.mobile-controls{display:flex}.controls-details{display:none}.challenge-grid{grid-template-columns:1fr}.garage-layout{grid-template-columns:1fr}.bike-grid{grid-template-columns:repeat(3,1fr)}.pause-grid{grid-template-columns:1fr}.modal-card{padding:13px}.modal-head h2{font-size:20px}}
 @media(max-width:440px){.panel.right{display:none}.panel.left{width:150px}.metric:nth-child(1){display:none}.topright{gap:4px}.nav{top:56px}.nav button{padding:6px}.garage-grid{grid-template-columns:repeat(2,1fr)}.bike-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:44px}}
+
+/* SIDE PROFILE SHOWCASE: the bike, not the dashboard, owns the screen. */
+.panel.right,.panel.left,.hint,details.controls-details{display:none!important}
+.nav{top:78px;left:18px;z-index:3}
+.bottom{bottom:16px;z-index:3}
+.top{z-index:3}
+.metric{background:rgba(10,19,27,.58);border-color:rgba(255,255,255,.25)}
+.brand{text-shadow:0 2px 8px #1b2b38}
+#hud:after{content:'SIDE PROFILE  /  LIVE BIKE VIEW';position:absolute;left:50%;top:82px;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.24em;color:#f2f8fb;text-shadow:0 1px 8px #233746;pointer-events:none;white-space:nowrap}
+@media(max-width:760px){.nav{top:58px;left:9px}.bottom{bottom:8px}.top{top:8px;left:9px;right:9px}#hud:after{top:89px;font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -78,15 +89,15 @@ const $ = id => document.getElementById(id);
 const storage = { read(){try{return JSON.parse(localStorage.getItem('mohammadStuntersSave')||'{}')}catch{return {}}}, write(v){try{localStorage.setItem('mohammadStuntersSave',JSON.stringify(v))}catch{}} };
 const saved = storage.read();
 const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.42;
 $('game').appendChild(renderer.domElement);
-const scene = new THREE.Scene();scene.background=new THREE.Color(0x172337);scene.fog=new THREE.FogExp2(0x172337,.00125);
-const camera = new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,2200);
-const hemi=new THREE.HemisphereLight(0xb8d9ff,0x28303b,1.1);scene.add(hemi);
-const moonSun=new THREE.DirectionalLight(0xffd6ad,1.8);moonSun.position.set(-95,125,-65);moonSun.castShadow=true;moonSun.shadow.mapSize.set(2048,2048);moonSun.shadow.camera.left=-100;moonSun.shadow.camera.right=100;moonSun.shadow.camera.top=150;moonSun.shadow.camera.bottom=-150;moonSun.shadow.bias=-.0004;scene.add(moonSun);
-const fillLight=new THREE.DirectionalLight(0x6a9fc7,.45);fillLight.position.set(70,28,70);scene.add(fillLight);
+const scene = new THREE.Scene();scene.background=new THREE.Color(0x9aafbd);scene.fog=new THREE.FogExp2(0x9aafbd,.00048);
+const camera = new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,2200);
+const hemi=new THREE.HemisphereLight(0xf2f8ff,0x65717c,2.35);scene.add(hemi);
+const moonSun=new THREE.DirectionalLight(0xffedda,3.15);moonSun.position.set(-95,125,-65);moonSun.castShadow=true;moonSun.shadow.mapSize.set(2048,2048);moonSun.shadow.camera.left=-100;moonSun.shadow.camera.right=100;moonSun.shadow.camera.top=150;moonSun.shadow.camera.bottom=-150;moonSun.shadow.bias=-.0004;scene.add(moonSun);
+const fillLight=new THREE.DirectionalLight(0xc5e2f6,1.35);fillLight.position.set(70,28,70);scene.add(fillLight);
 const mat=(color,roughness=.7,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
-const mats={asphalt:mat(0x20262e,.94),sidewalk:mat(0x697078,.94),curb:mat(0x92989d,.85),white:mat(0xe7e5d9,.6),yellow:mat(0xe3bc55,.6),dark:mat(0x10161d,.42,.25),metal:mat(0x8e9ba5,.28,.82),rubber:mat(0x080a0d,.98),glass:mat(0x213b4a,.18,.45,{transparent:true,opacity:.88}),concrete:mat(0x515963,.95),neon:mat(0x95f8ff,.35,.15,{emissive:0x237b8e,emissiveIntensity:1.5})};
+const mats={asphalt:mat(0x343d46,.88),sidewalk:mat(0x929da5,.9),curb:mat(0xc1c8cd,.8),white:mat(0xe7e5d9,.6),yellow:mat(0xe3bc55,.6),dark:mat(0x10161d,.42,.25),metal:mat(0x8e9ba5,.28,.82),rubber:mat(0x080a0d,.98),glass:mat(0x213b4a,.18,.45,{transparent:true,opacity:.88}),concrete:mat(0x515963,.95),neon:mat(0x95f8ff,.35,.15,{emissive:0x237b8e,emissiveIntensity:1.5})};
 function addBox(parent,w,h,d,x,y,z,material,rx=0,ry=0,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 function addTube(parent,a,b,r,material,r2=r){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),delta=B.clone().sub(A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r,delta.length(),10),material);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 function makeAsphaltTexture(){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');g.fillStyle='#252b33';g.fillRect(0,0,512,512);for(let i=0;i<18000;i++){const v=40+Math.random()*40;g.fillStyle=`rgba(${v|0},${v|0},${(v+4)|0},${Math.random()*.18})`;g.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*2,1+Math.random()*2);}for(let i=0;i<20;i++){g.strokeStyle='rgba(7,10,14,.16)';g.lineWidth=1;g.beginPath();g.moveTo(Math.random()*512,Math.random()*512);g.lineTo(Math.random()*512,Math.random()*512);g.stroke();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,38);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
@@ -104,8 +115,8 @@ for(const x of [-17,17])addBox(scene,.22,.03,2400,x,-.04,0,mats.yellow);
 // Crosswalk stripes, manholes and patched asphalt.
 for(let z=-1100;z<1100;z+=180){for(let i=0;i<10;i++)addBox(scene,2.4,.025,.55,-10.8+i*2.4,-.045,z,mats.white);const manhole=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.035,24),mat(0x454d55,.82,.4));manhole.rotation.x=Math.PI/2;manhole.position.set(13,-.035,z+22);scene.add(manhole);}
 // Side-street buildings with lit procedural windows.
-const buildingMats=[0x303d4b,0x39424e,0x283440,0x45464d,0x2b3940,0x3f4b54].map(c=>mat(c,.88,.12));
-const windowMats=[mat(0x8fd6f4,.22,.15,{emissive:0x285a7c,emissiveIntensity:1.4}),mat(0xffc47a,.28,.1,{emissive:0x7b4814,emissiveIntensity:1.2}),mat(0x172532,.3,.25)];
+const buildingMats=[0x596777,0x66717d,0x4c5b6b,0x73747a,0x52646b,0x687780].map(c=>mat(c,.88,.12));
+const windowMats=[mat(0x8fd6f4,.22,.15,{emissive:0x285a7c,emissiveIntensity:1.4}),mat(0xffc47a,.28,.1,{emissive:0x7b4814,emissiveIntensity:1.2}),mat(0x30485a,.3,.25)];
 for(let side of [-1,1])for(let i=0;i<48;i++){let z=-1120+i*48+(Math.random()-.5)*12,x=side*(31+Math.random()*17),w=9+Math.random()*14,d=24+Math.random()*20,h=12+Math.random()*48;const b=addBox(scene,w,h,d,x,h/2-.12,z,buildingMats[Math.floor(Math.random()*buildingMats.length)]);b.receiveShadow=true;const rows=Math.max(2,Math.floor(h/4));for(let row=0;row<rows;row++)for(let col=0;col<Math.max(2,Math.floor(w/3.4));col++){if(Math.random()<.13)continue;const wx=x-w*.35+col*(w*.7/Math.max(1,Math.floor(w/3.4)-1));const wy=2.7+row*3.5;if(wy>h-.5)continue;const win=addBox(scene,.95,1.35,.045,wx,wy,z+d/2+.035,windowMats[Math.floor(Math.random()*windowMats.length)]);win.castShadow=false;win.receiveShadow=false;}}
 // Lamp posts have emissive bulbs and a restrained number of real point lights.
 const lampBulbs=[];for(let side of [-1,1])for(let z=-1120;z<=1120;z+=70){const x=side*19.7;addTube(scene,[x,0,z],[x,8.7,z],.13,mat(0x626d77,.42,.7));addTube(scene,[x,8.7,z],[x-side*1.8,9.3,z],.09,mat(0x626d77,.42,.7));const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),new THREE.MeshBasicMaterial({color:0xffc77f}));bulb.position.set(x-side*1.8,9.2,z);scene.add(bulb);lampBulbs.push(bulb);if(Math.abs(z)<500&&iWithin(z,140)){const light=new THREE.PointLight(0xffb76c,18,36,2);light.position.copy(bulb.position);scene.add(light);}}
@@ -180,6 +191,40 @@ function buildBike(){while(bike.children.length)bike.remove(bike.children[0]);fr
  const makeArm=(side)=>{const p=new THREE.Group();p.position.set(side*.27,.2,.12);torso.add(p);riderSuitMeshes.push(add(p,new THREE.CapsuleGeometry(.095,.31,6,12),suit,side*.035,-.2,.12,-.56,0,side*.2));const elbow=new THREE.Group();elbow.position.set(side*.04,-.36,.25);p.add(elbow);riderSuitMeshes.push(add(elbow,new THREE.CapsuleGeometry(.08,.28,6,12),suit,0,-.16,.11,-.48));add(elbow,new THREE.SphereGeometry(.095,12,10),dark,0,-.33,.2);add(elbow,new THREE.BoxGeometry(.17,.12,.2),mat(0x171d22,.8),0,-.37,.27);return p;};
  const makeLeg=(side)=>{const p=new THREE.Group();p.position.set(side*.17,-.04,-.2);torso.add(p);riderSuitMeshes.push(add(p,new THREE.CapsuleGeometry(.12,.38,6,12),suit,side*.035,-.25,-.08,.3,0,side*.12));add(p,new THREE.SphereGeometry(.14,14,12),frameDark,side*.04,-.42,-.12);const shin=new THREE.Group();shin.position.set(side*.045,-.46,-.12);p.add(shin);riderSuitMeshes.push(add(shin,new THREE.CapsuleGeometry(.095,.32,6,12),suit,0,-.18,-.06,-.18));add(shin,new THREE.BoxGeometry(.22,.14,.34),dark,0,-.37,.06,-.12);return p;};
  riderParts={torso,head,leftArm:makeArm(-1),rightArm:makeArm(1),leftLeg:makeLeg(-1),rightLeg:makeLeg(1)};
+ // Side-profile mechanical dressing: visible calipers, chain, sprocket, cable runs,
+ // battery fasteners and machined side-panel accents.
+ for(const side of [-1,1]){
+   add(bike,new THREE.BoxGeometry(.11,.30,.34),frameDark,side*.31,.62,-.93,-.18);
+   add(bike,new THREE.BoxGeometry(.10,.24,.28),frameDark,side*.30,.70,.83,-.28);
+   add(bike,new THREE.CylinderGeometry(.035,.035,.055,12),hub,side*.34,.93,-.25,Math.PI/2);
+   for(const z of [-.47,-.12,.22,.48])for(const y of [.78,1.06])add(bike,new THREE.CylinderGeometry(.027,.027,.025,10),alloy,side*.292,y,z,0,0,Math.PI/2);
+   // Layered vent slots and a bright battery badge on the fairing.
+   for(let i=0;i<4;i++)add(bike,new THREE.BoxGeometry(.018,.026,.22),steel,side*.355,1.12+i*.05,-.39,-.2);
+ }
+ // Rear sprocket, chain links and tension adjuster on the visible drive side.
+ add(bike,new THREE.TorusGeometry(.225,.026,8,36),steel,-.35,.58,-.96,0,Math.PI/2);
+ add(bike,new THREE.CylinderGeometry(.055,.055,.09,18),hub,-.36,.58,-.96,0,0,Math.PI/2);
+ const chainPts=[];const chainFront=new THREE.Vector3(-.34,.72,.10),chainRear=new THREE.Vector3(-.34,.58,-.96);
+ for(let i=0;i<=20;i++){const t=i/20;chainPts.push(new THREE.Vector3(-.35,.58+.14*Math.sin(t*Math.PI),-.96+t*1.06));}
+ for(let i=0;i<chainPts.length-1;i++)tube(bike,chainPts[i].toArray(),chainPts[i+1].toArray(),.018,steel);
+ tube(bike,[-.35,.58,-.96],[-.35,.70,.10],.018,steel);
+ // Brake fluid hoses and throttle / sensor harness.
+ const cable=(points,r,material)=>{for(let i=0;i<points.length-1;i++)tube(bike,points[i],points[i+1],r,material);};
+ cable([[.23,1.65,.54],[.30,1.55,.36],[.28,1.25,.20],[.23,.96,.31]],.018,dark);
+ cable([[-.23,1.65,.54],[-.29,1.55,.35],[-.29,1.20,.28],[-.23,.86,.50]],.015,steel);
+ // Fine etched rings, spoke-end caps, and reflector details for a brighter wheel read.
+ for(const z of [-1.04,1.04]){
+   for(const side of [-1,1]){
+     add(bike,new THREE.TorusGeometry(.36,.012,6,48),alloy,side*.17,.57,z,0,Math.PI/2);
+     for(let i=0;i<12;i++){const a=i*Math.PI/6;add(bike,new THREE.SphereGeometry(.022,8,8),hub,side*.19,Math.cos(a)*.34+.57,z+Math.sin(a)*.34);}
+   }
+ }
+ // Raised number plate, graphic slashes and clearly readable model mark.
+ add(bike,new THREE.BoxGeometry(.36,.19,.035),frameDark,0,1.52,.73);
+ add(bike,new THREE.BoxGeometry(.24,.035,.045),glow,0,1.53,.755);
+ add(bike,new THREE.BoxGeometry(.30,.035,.045),alloy,0,1.46,.755);
+ add(bike,new THREE.BoxGeometry(.045,.19,.035),glow,-.22,1.24,-.43,-.25);
+ add(bike,new THREE.BoxGeometry(.045,.19,.035),alloy,.22,1.24,-.43,-.25);
  updateBikeMaterials();
 }
 function updateBikeMaterials(){for(const m of frameMeshes)m.material.color.set(custom.frame);for(const m of hubMeshes)m.material.color.set(custom.hub);for(const m of rimMeshes)m.material.color.set(custom.rim);for(const m of riderSuitMeshes)m.material.color.set(custom.outfit);for(const m of helmetMeshes)m.material.color.set(custom.helmet);if(underglow){underglow.color.set(custom.glow);underglow.intensity=1.7;} }
@@ -212,8 +257,8 @@ function saveScore(){best=Math.max(best,score);$('bestScore').textContent=String
 function award(points,label){points=Math.round(points*comboMult);score+=points;trickCount++;comboMult=Math.min(8,comboMult+.18);comboClock=4.2;$('score').textContent=String(score).padStart(6,'0');$('comboTop').textContent='x'+comboMult.toFixed(1);$('trickText').textContent=label+'  +'+points+' style';toast(label+'  +'+points);saveScore();if(activeEvent==='combo'&&points>=800)finishEvent(true,'Combo Master complete.');}
 function setMode(index){modeIndex=(index+3)%3;const m=modes[modeIndex];$('modeText').textContent=m.name;$('modeNext').textContent='MODE: '+m.name;toast(m.name+' MODE');}
 function toggleTC(){traction=!traction;$('tcText').textContent=traction?'ON':'OFF';$('tcToggle').textContent='TC: '+(traction?'ON':'OFF');toast('TRACTION CONTROL '+(traction?'ON':'OFF'));}
-function changeCamera(n){cameraMode=(n+3)%3;for(const [id,i] of [['camChase',0],['camLow',1],['camGoPro',2]])$(id).classList.toggle('active',cameraMode===i);}
-function setNight(on){lightsOn=on;scene.background.set(on?0x080f1c:0x263244);scene.fog.color.set(on?0x080f1c:0x263244);moonSun.intensity=on?.32:1.8;hemi.intensity=on?.48:1.1;lampBulbs.forEach(b=>b.material.color.set(on?0xffd18b:0x8b9aa8));$('lightsBtn').classList.toggle('active',on);$('lightsBtn').textContent=on?'DUSK LIGHTS':'CITY LIGHTS OFF';}
+function changeCamera(n){cameraMode=0;for(const [id,i] of [['camChase',0],['camLow',0],['camGoPro',0]])if($(id))$(id).classList.toggle('active',i===0);}
+function setNight(on){lightsOn=on;scene.background.set(on?0x657b8e:0xa9c0cf);scene.fog.color.set(on?0x657b8e:0xa9c0cf);scene.fog.density=on?.00058:.00032;moonSun.intensity=on?2.5:3.8;hemi.intensity=on?1.9:2.65;fillLight.intensity=on?1.15:1.7;lampBulbs.forEach(b=>b.material.color.set(on?0xffd18b:0xfff0cf));$('lightsBtn').classList.toggle('active',on);$('lightsBtn').textContent=on?'DUSK LIGHTS':'BRIGHT CITY';}
 let returnToPause=false;function openModal(id){returnToPause=paused&&$('pauseModal').classList.contains('show');closeModals();paused=true;$(id).classList.add('show');}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));}
 function openPause(){if(!started||crashed)return;paused=true;closeModals();$('pauseModal').classList.add('show');$('pauseStats').textContent='Session score: '+score.toLocaleString()+' · Best: '+best.toLocaleString()+' · Tricks: '+trickCount;}
@@ -281,11 +326,20 @@ function doLand(){if(airTime>.22){const safe=Math.abs(pitch)<.95&&Math.abs(roll)
 function finishEvent(won,message){if(!activeEvent)return;const type=activeEvent,prize=won?({air:500,combo:750,time:1000}[type]||0):0;if(won){cash+=prize;$('cash').textContent='$'+cash.toLocaleString();toast('EVENT COMPLETE +$'+prize);}else toast('EVENT FAILED');$('eventStatus').textContent=message+(won?' Reward: $'+prize:'');activeEvent=null;persist();}
 function updateRider(dt){if(!riderParts.torso)return;if(activeTrick==='NONE'||trickClock<=0){const p=riderParts;p.torso.rotation.x=THREE.MathUtils.lerp(p.torso.rotation.x,-wheelieAngle*.3,dt*4);p.leftArm.rotation.x=THREE.MathUtils.lerp(p.leftArm.rotation.x,0,dt*4);p.rightArm.rotation.x=THREE.MathUtils.lerp(p.rightArm.rotation.x,0,dt*4);p.leftLeg.rotation.x=THREE.MathUtils.lerp(p.leftLeg.rotation.x,0,dt*4);p.rightLeg.rotation.x=THREE.MathUtils.lerp(p.rightLeg.rotation.x,0,dt*4);p.torso.rotation.z=THREE.MathUtils.lerp(p.torso.rotation.z,-roll*.35,dt*4);p.head.rotation.z=THREE.MathUtils.lerp(p.head.rotation.z,roll*.22,dt*4);}else trickClock-=dt;if(crashed){riderParts.torso.rotation.x=1.1+Math.sin(performance.now()*.02)*.2;riderParts.leftArm.rotation.z=1.4;riderParts.rightArm.rotation.z=-1.4;riderParts.leftLeg.rotation.x=1;riderParts.rightLeg.rotation.x=-.8;}}
 function updateMiniMap(){const canvas=$('minimap'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#111c25';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff19';for(let x=0;x<6;x++){ctx.beginPath();ctx.moveTo(x*w/5,0);ctx.lineTo(x*w/5,h);ctx.stroke();}for(let z=0;z<5;z++){ctx.beginPath();ctx.moveTo(0,z*h/4);ctx.lineTo(w,z*h/4);ctx.stroke();}ctx.fillStyle='#caff38';ctx.fillRect(w/2-3,h/2-3,6,6);ctx.strokeStyle='#caff38';ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w/2+Math.sin(yaw)*17,h/2+Math.cos(yaw)*17);ctx.stroke();traffic.forEach(c=>{const dx=(c.group.position.x-bikePos.x)*3.2,dz=(c.group.position.z-bikePos.z)*.12;if(Math.abs(dx)<w/2&&Math.abs(dz)<h/2){ctx.fillStyle='#ff9861';ctx.fillRect(w/2+dx-2,h/2-dz-2,4,4);}});}
-function updateCamera(dt,now){let target,look;if(cameraMode===0){target=bikePos.clone().add(new THREE.Vector3(-Math.sin(yaw)*8,3.7,-Math.cos(yaw)*8));look=bikePos.clone().add(new THREE.Vector3(0,1.15,4));}else if(cameraMode===1){target=bikePos.clone().add(new THREE.Vector3(-Math.sin(yaw)*4.8,1.85,-Math.cos(yaw)*4.8));look=bikePos.clone().add(new THREE.Vector3(0,1.35,5));}else{target=bikePos.clone().add(new THREE.Vector3(0,1.82,.45));look=bikePos.clone().add(new THREE.Vector3(Math.sin(yaw)*14,1.75,Math.cos(yaw)*14));}
- const shake=crashed?Math.sin(now*.045)*.18:Math.max(0,Math.sin(now*.03)*.006*Math.abs(velocity.z)/25);target.x+=shake;target.y+=crashed?Math.sin(now*.03)*.15:0;camera.position.lerp(target,1-Math.exp(-dt*(cameraMode===2?13:5.5)));camera.lookAt(look);}
+function updateCamera(dt,now){
+ // Locked profile camera: keep the electric bike broadside so its frame, forks,
+ // chain, shocks, hubs, spokes, brake rotors and rider pose remain readable.
+ const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const target=bikePos.clone().add(new THREE.Vector3(0,1.30,0));
+ const desired=bikePos.clone().addScaledVector(side,6.25).add(new THREE.Vector3(0,2.05,0));
+ const shake=crashed?Math.sin(now*.045)*.13:Math.max(0,Math.sin(now*.03)*.003*Math.abs(velocity.z)/25);
+ desired.y+=crashed?Math.sin(now*.03)*.12:0;desired.x+=shake;
+ camera.fov=innerWidth<700?38:34;camera.updateProjectionMatrix();
+ camera.position.lerp(desired,1-Math.exp(-dt*(crashed?8:7.5)));camera.lookAt(target);
+}
 function updateBikeVisual(dt,now,steer){bike.position.copy(bikePos);bike.rotation.order='YXZ';bike.rotation.set(crashed?1.3:(grounded?-(wheelieAngle-stoppieAngle):pitch),yaw+(grounded?0:airSpin*.08),crashed?Math.sin(now*.02)*.5:(grounded?-steer*.13:roll));for(const w of wheelGroups)w.rotation.x+=velocity.length()*dt/.54;updateRider(dt);if(underglow)underglow.intensity=crashed?0:(lightsOn?2:1.2);if(headlight)headlight.intensity=lightsOn?38:10;}
 function updateUI(horizontal){$('speed').innerHTML=Math.round(horizontal*2.23694)+' <small>MPH</small>';$('cash').textContent='$'+cash.toLocaleString();$('batteryText').textContent=Math.round(battery)+'%';$('batteryGauge').style.width=battery+'%';$('boostText').textContent=Math.round(boost)+'%';$('boostGauge').style.width=boost+'%';$('angleText').textContent=Math.round(wheelieAngle*180/Math.PI)+'°';$('modeText').textContent=modes[modeIndex].name;$('tcText').textContent=traction?'ON':'OFF';$('comboTop').textContent='x'+comboMult.toFixed(1);}
-function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(!started){bike.position.set(0,.05,0);bike.rotation.y=now*.00018;camera.position.lerp(new THREE.Vector3(8,4,-8),.025);camera.lookAt(0,1,0);}renderer.render(scene,camera);return;}
+function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(!started){bike.position.set(0,.05,0);bike.rotation.y=0;camera.position.lerp(new THREE.Vector3(6.25,3.35,0),.06);camera.lookAt(0,1.3,0);}renderer.render(scene,camera);return;}
  if(crashed){crashTimer+=dt;if(crashTimer>3.2){crashed=false;resetBike();}dt*=slowMo;}
  const b=bikes[bikeIndex],boosting=(keys.ShiftLeft||keys.ShiftRight)&&boost>0&&(keys.KeyD||keys.ArrowRight),throttle=keys.KeyD||keys.ArrowRight,brake=keys.KeyA||keys.ArrowLeft,steer=(keys.KeyL?1:0)-(keys.KeyJ?1:0);const m=modes[modeIndex];
  if(comboClock>0){comboClock-=dt;if(comboClock<=0){comboMult=1;$('comboTop').textContent='x1.0';}}
@@ -326,7 +380,7 @@ $('resetRide').title='Reset the bike (press R after a crash)';$('modeNext').titl
 // Start menu buttons must keep garage/menu state consistent.
 $('menuGarage').onclick=()=>{showGarage();};$('garageOpen').onclick=showGarage;$('eventsOpen').onclick=()=>openModal('eventsModal');
 $('quitRide').onclick=()=>{closeModals();paused=false;started=false;$('mainMenu').classList.remove('hidden');};
-setNight(true);changeCamera(0);setMode(1);$('tcToggle').textContent='TC: ON';$('cash').textContent='$'+cash.toLocaleString();$('bestScore').textContent=String(best).padStart(6,'0');updateBikeLabel();persist();
+setNight(false);changeCamera(0);setMode(1);$('tcToggle').textContent='TC: ON';$('cash').textContent='$'+cash.toLocaleString();$('bestScore').textContent=String(best).padStart(6,'0');updateBikeLabel();persist();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));});
 requestAnimationFrame(animate);
 </script>
