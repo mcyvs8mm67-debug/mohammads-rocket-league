@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOHAMMAD STUNTERS</title>
+<style>
+:root{--lime:#c8ff38;--ink:#090d12;--panel:rgba(9,15,22,.82);--muted:#9aa7b5}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#080c11;color:#fff;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
+canvas{display:block}#game{position:fixed;inset:0}
+.hud{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{font-weight:1000;letter-spacing:2px;font-size:clamp(18px,2.5vw,30px);text-shadow:0 3px 18px #000}.brand span{color:var(--lime)}.tag{font-size:10px;letter-spacing:3px;color:#d1d9e1;margin-top:3px}
+.pill,.panel{background:var(--panel);border:1px solid #ffffff22;backdrop-filter:blur(14px);border-radius:14px;box-shadow:0 12px 38px #0005}
+.pill{padding:10px 14px;font-size:12px;color:#dce4eb}.pill b{color:var(--lime);font-size:16px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.panel{pointer-events:auto;padding:14px}.left{position:absolute;left:18px;top:95px;width:230px}.right{position:absolute;right:18px;top:95px;width:225px}
+.panel h3{margin:0 0 10px;font-size:11px;letter-spacing:2px;color:var(--lime)}.bike-name{font-size:19px;font-weight:900}.muted{color:var(--muted);font-size:11px;line-height:1.5}.spec{display:flex;justify-content:space-between;margin:9px 0;font-size:11px;color:#d6dfe7}.bar{height:5px;background:#26313d;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7cae18,var(--lime));border-radius:8px}
+button{border:1px solid #ffffff24;background:#18212b;color:white;border-radius:9px;padding:9px 10px;font-weight:750;cursor:pointer;font-size:11px}button:hover{border-color:var(--lime);color:var(--lime)}button.active{background:var(--lime);color:#111;border-color:var(--lime)}
+.row{display:flex;gap:6px;flex-wrap:wrap}.bikebtn{width:100%;display:flex;justify-content:space-between;margin:5px 0;text-align:left}.bikebtn small{color:#9eabb7;font-weight:500}
+.bottom{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;max-width:95vw;flex-wrap:wrap;justify-content:center}
+.hint{position:absolute;bottom:18px;left:18px;max-width:260px;font-size:10px;line-height:1.7;color:#d6e0e8;background:#09111bcc;border:1px solid #ffffff1a;padding:10px 12px;border-radius:10px}
+.speed{font-size:28px;font-weight:950;line-height:1}.speed small{font-size:10px;color:var(--muted);letter-spacing:1px}
+#toast{position:absolute;top:22%;left:50%;transform:translate(-50%,-10px);opacity:0;background:#101923ed;border:1px solid var(--lime);padding:12px 20px;border-radius:12px;font-weight:900;letter-spacing:1px;transition:.25s}#toast.show{opacity:1;transform:translate(-50%,0)}
+#start{position:fixed;inset:0;background:linear-gradient(120deg,#070b10ee,#0d1820dd),radial-gradient(circle at 70% 40%,#52711b55,transparent 40%);display:grid;place-items:center;z-index:5}
+.startcard{width:min(560px,92vw);padding:30px;border:1px solid #ffffff24;border-radius:22px;background:#0a111beF;box-shadow:0 25px 100px #0009}
+.startcard h1{font-size:clamp(36px,8vw,66px);line-height:.9;margin:0 0 12px;letter-spacing:-3px}.startcard h1 span{color:var(--lime)}.startcard p{color:#aebbc7;line-height:1.6;font-size:13px}.startcard .big{font-size:14px;padding:14px 22px;background:var(--lime);color:#10150b;border:0;margin-top:12px}.notice{font-size:10px!important;color:#71808e!important}
+@media(max-width:700px){.left{top:86px;width:185px;left:10px}.right{top:auto;bottom:75px;right:10px;width:180px}.top{left:10px;right:10px;top:10px}.hint{display:none}.panel{padding:10px}.stats .pill{padding:7px 9px}.bottom{bottom:10px}.bike-name{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud">
+ <div class="top"><div><div class="brand">MOHAMMAD <span>STUNTERS</span></div><div class="tag">OPEN-WORLD ELECTRIC MOTOCROSS EXPERIENCE</div></div>
+ <div class="stats"><div class="pill">SCORE <b id="score">000000</b></div><div class="pill">TRICKS <b id="tricks">0</b></div><div class="pill"><span class="speed" id="speed">0 <small>KM/H</small></span></div></div></div>
+ <div class="panel left"><h3>YOUR MACHINE</h3><div class="bike-name" id="bikeName">VOLT X PRO</div><div class="muted" id="bikeDesc">All-terrain electric stunt machine</div>
+ <div class="spec">POWER <b id="powerText">92%</b></div><div class="bar"><i id="powerBar" style="width:92%"></i></div>
+ <div class="spec">TOP SPEED <b id="topSpeed">95 KM/H</b></div><div class="spec">HANDLING <b id="handling">88 / 100</b></div><div class="row"><button id="prevBike">◀ PREV</button><button id="nextBike">NEXT ▶</button></div></div>
+ <div class="panel right"><h3>RIDE SETTINGS</h3><div class="muted">CAMERA</div><div class="row" style="margin:7px 0 12px"><button id="camBtn" class="active">CHASE</button><button id="firstBtn">RIDER</button></div><div class="muted">WORLD</div><div class="row" style="margin-top:7px"><button id="dayBtn" class="active">DAY</button><button id="nightBtn">NIGHT</button></div><div class="muted" style="margin-top:12px">STUNT COMBO</div><div style="font-size:22px;font-weight:900;color:var(--lime)" id="combo">READY</div><div class="muted" id="comboHint">Find a ramp and send it.</div></div>
+ <div class="hint"><b style="color:var(--lime)">CONTROLS</b><br>W / ↑ accelerate · S / ↓ brake<br>A / D steer · SPACE jump / bunny hop<br>SHIFT boost · Q / E lean · C camera<br>R reset bike · Land clean for points</div>
+ <div class="bottom"><button id="resetBtn">RESET RIDE</button><button id="soundBtn">SOUND: ON</button><button id="mapBtn">MAP: OPEN</button></div><div id="toast">NICE LANDING!</div>
+</div>
+<div id="start"><div class="startcard"><div class="tag">WELCOME TO THE FREERIDE</div><h1>MOHAMMAD<br><span>STUNTERS.</span></h1><p>Pick a machine, hit the practice grounds and build a trick combo. Ride a detailed electric stunt bike through a free-roam test park.</p><div class="row"><button class="big" id="playBtn">START RIDING →</button><button id="howBtn">HOW TO PLAY</button></div><p class="notice">Original procedural 3D game prototype. The bikes are custom fictional builds; a full simulation and real licensed bike catalogue are still in development.</p></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.getElementById('game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab7c8);scene.fog=new THREE.Fog(0x9ab7c8,115,420);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,600);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe4f4ff,0x47513d,2.4));
+const sun=new THREE.DirectionalLight(0xfff1d6,3.2);sun.position.set(-50,90,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-130;sun.shadow.camera.right=130;sun.shadow.camera.top=130;sun.shadow.camera.bottom=-130;scene.add(sun);
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const groundMat=mat(0x555f59,1), asphalt=mat(0x252c32,.95), lime=mat(0xc8ff38,.35,.2), rubber=mat(0x111418,.95), metal=mat(0x9ba7ad,.3,.8), dark=mat(0x17212a,.5,.5);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(600,600),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+function box(w,h,d,x,y,z,material,rot=0){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.rotation.y=rot;o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+function ramp(x,z,w,len,ang){let g=new THREE.BoxGeometry(w,1.1,len);let o=new THREE.Mesh(g,mat(0x343d43,.8,.2));o.position.set(x,.45,z);o.rotation.x=-ang;o.castShadow=true;o.receiveShadow=true;scene.add(o);let stripe=box(w*.85,.035,.35,x,.97,z-len*.34, lime);stripe.rotation.x=-ang;return o}
+const road=box(26,.12,240,0,-.02,0,asphalt);road.receiveShadow=true;
+for(let z=-112;z<120;z+=12){box(.22,.025,5,0,.06,z,mat(0xe7e5d5));}
+for(let x of [-13,13])box(.25,.2,240,x,.02,0,mat(0xd9d9d1));
+ramp(-24,-24,13,22,.22);ramp(27,-66,15,28,.27);ramp(-33,54,12,24,.3);ramp(38,40,10,20,.22);
+function cylinderBetween(a,b,r,material){let dir=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,dir.length(),10),material);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());mesh.castShadow=true;return mesh}
+for(let i=0;i<55;i++){let x=(Math.random()-.5)*270,z=(Math.random()-.5)*260;if(Math.abs(x)<22)continue;let h=5+Math.random()*15,w=3+Math.random()*5;box(w,h,w,x,h/2-.1,z,mat(i%3?0x59656a:0x69766f));box(w*1.05,.3,w*1.05,x,h+.08,z,mat(0x39474b));}
+for(let i=0;i<38;i++){let x=(Math.random()-.5)*220,z=(Math.random()-.5)*230;if(Math.abs(x)<20)continue;let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.32,2.3,7),mat(0x594638));trunk.position.set(x,1,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.ConeGeometry(2.2,5,7),mat(0x315b42));crown.position.set(x,4.2,z);crown.castShadow=true;scene.add(crown);}
+// Floating dust motes add scale and depth to the riding park.
+const dustGeo=new THREE.BufferGeometry(),dustPositions=[];
+for(let i=0;i<520;i++)dustPositions.push((Math.random()-.5)*220,Math.random()*16,(Math.random()-.5)*230);
+dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xe4e9d7,size:.075,transparent:true,opacity:.42}));
+scene.add(dust);
+const bikes=[
+{name:'VOLT X PRO',desc:'All-terrain electric stunt machine',power:92,top:95,handling:88,color:0xc8ff38},
+{name:'RAVEN MX-E',desc:'Lightweight motocross-inspired build',power:86,top:88,handling:96,color:0x3d9dff},
+{name:'NIGHTSHIFT 900',desc:'High-torque street and park setup',power:98,top:112,handling:81,color:0xff4c67},
+{name:'DUST DEVIL',desc:'Long-travel dirt and trail specialist',power:90,top:101,handling:91,color:0xffa52f},
+{name:'APEX FREERIDE',desc:'Balanced frame for technical tricks',power:94,top:104,handling:94,color:0xb78cff}
+];let bikeIndex=0;
+const bike=new THREE.Group();scene.add(bike);let wheelMeshes=[];
+function buildBike(){
+ while(bike.children.length) bike.remove(bike.children[0]);wheelMeshes=[];
+ const b=bikes[bikeIndex], paint=mat(b.color,.26,.58), carbon=mat(0x111820,.42,.38), alloy=mat(0x9ba8b0,.24,.82), tire=mat(0x080b0f,.96), rubberSide=mat(0x242a30,.9), brake=mat(0x78838a,.3,.9), glow= new THREE.MeshStandardMaterial({color:b.color,emissive:b.color,emissiveIntensity:1.8});
+ function part(geo,ma,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;bike.add(m);return m;}
+ function tube(a,c,r,ma){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...c),d=B.clone().sub(A);const m=part(new THREE.CylinderGeometry(r,r,d.length(),10),ma,...A.clone().add(B).multiplyScalar(.5).toArray());m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;}
+ function wheel(z){
+  const tireMesh=part(new THREE.TorusGeometry(.56,.115,16,48),tire,0,.61,z,Math.PI/2);wheelMeshes.push(tireMesh);
+  part(new THREE.TorusGeometry(.435,.018,8,48),rubberSide,0,.61,z,Math.PI/2);
+  part(new THREE.CylinderGeometry(.16,.16,.22,24),alloy,0,.61,z,Math.PI/2);
+  part(new THREE.CylinderGeometry(.34,.34,.018,40),brake,0,.61,z+(z>0?.13:-.13),Math.PI/2);
+  part(new THREE.CylinderGeometry(.12,.12,.03,20),carbon,0,.61,z+(z>0?.15:-.15),Math.PI/2);
+  for(let i=0;i<18;i++){let a=i*Math.PI/9;let x=Math.sin(a),y=Math.cos(a);tube([x*.12,.61+y*.12,z],[x*.42,.61+y*.42,z],.009,alloy);}
+  for(let i=0;i<6;i++){let a=i*Math.PI/3;part(new THREE.CylinderGeometry(.025,.025,.04,10),paint,Math.cos(a)*.12,.61+Math.sin(a)*.12,z);}
+ }
+ wheel(-1.12);wheel(1.12);
+ // chassis and swingarm
+ tube([0,.65,-1.12],[0,1.15,-.22],.065,alloy);
+ tube([0,.65,-1.12],[0,1.1,.55],.055,paint);
+ tube([0,1.1,.55],[0,.65,1.12],.06,alloy);
+ tube([0,.65,-1.12],[0,.95,-.12],.06,carbon);
+ tube([0,.95,-.12],[0,.65,1.12],.06,paint);
+ tube([0,1.13,-.35],[0,1.53,.42],.055,alloy);
+ // battery / motor casing
+ part(new THREE.BoxGeometry(.48,.55,.72),carbon,0,.91,-.03);
+ part(new THREE.BoxGeometry(.5,.12,.42),paint,0,.75,-.05);
+ part(new THREE.CylinderGeometry(.23,.23,.28,24),alloy,0,.9,-.45,Math.PI/2);
+ part(new THREE.CylinderGeometry(.16,.16,.05,24),carbon,0,.9,-.61,Math.PI/2);
+ // cooling fins and side panels
+ for(let i=0;i<6;i++)part(new THREE.BoxGeometry(.52,.025,.04),alloy,0,.78+i*.055,-.02);
+ part(new THREE.BoxGeometry(.5,.23,.5),paint,0,1.27,-.35);
+ part(new THREE.BoxGeometry(.42,.14,.72),carbon,0,1.32,.28);
+ part(new THREE.BoxGeometry(.36,.1,.6),mat(0x202a32,.25,.6),0,1.42,.18);
+ // long-travel fork tubes, lower legs and triple clamp
+ for(let x of [-.19,.19]){
+  tube([x,.67,1.12],[x,1.62,.57],.052,alloy);
+  tube([x,.72,1.1],[x,1.25,.8],.075,paint);
+  part(new THREE.CylinderGeometry(.07,.07,.06,16),carbon,x,1.58,.58,Math.PI/2);
+ }
+ part(new THREE.BoxGeometry(.55,.12,.16),carbon,0,1.6,.57);
+ // rear shock and linkage
+ tube([0,.72,-.88],[0,1.42,-.18],.075,paint);
+ tube([0,.77,-.76],[0,1.38,-.24],.025,glow);
+ tube([0,.76,-.78],[0,.92,-.22],.03,alloy);
+ // seat, tail and front fender
+ part(new THREE.BoxGeometry(.43,.16,.76),carbon,0,1.48,-.12,-.12);
+ part(new THREE.BoxGeometry(.48,.12,.4),paint,0,1.5,-.67,-.12);
+ part(new THREE.BoxGeometry(.34,.12,.86),paint,0,1.5,.93,-.12);
+ part(new THREE.BoxGeometry(.38,.08,.28),carbon,0,1.46,1.15,-.12);
+ // bars, grips, levers, pegs
+ tube([-.55,1.69,.56],[.55,1.69,.56],.035,alloy);
+ for(let x of [-.62,.62]){part(new THREE.CylinderGeometry(.055,.055,.22,12),rubberSide,x,1.69,.56,0,0,Math.PI/2);tube([x*.85,1.68,.56],[x,1.78,.52],.012,alloy);}
+ for(let x of [-.34,.34]){tube([x,.78,-.12],[x,.68,-.12],.035,alloy);part(new THREE.BoxGeometry(.16,.05,.23),carbon,x,.66,-.12);}
+ // headlight and rear light
+ part(new THREE.BoxGeometry(.28,.23,.12),carbon,0,1.8,.75);
+ part(new THREE.BoxGeometry(.21,.12,.04),new THREE.MeshStandardMaterial({color:0xe7f5ff,emissive:0x9ecfff,emissiveIntensity:2}),0,1.81,.82);
+ part(new THREE.BoxGeometry(.16,.07,.04),new THREE.MeshStandardMaterial({color:0xff293d,emissive:0xff1020,emissiveIntensity:1.5}),0,1.51,-.82);
+ // chain, sprocket, foot controls and visible fasteners
+ part(new THREE.TorusGeometry(.23,.025,8,32),alloy,0,.65,-.96,Math.PI/2);
+ tube([-.23,.66,-.96],[-.23,.75,.1],.018,alloy);
+ for(let x of [-.25,.25])for(let z of [-.65,.48])part(new THREE.SphereGeometry(.025,8,8),alloy,x,1.22,z);
+ // rider mannequin: helmet, torso, arms, gloves, legs and boots
+ const rider=new THREE.Group();bike.add(rider);
+ function rp(geo,ma,x,y,z,rx=0,rz=0){let m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.castShadow=true;rider.add(m);return m;}
+ rp(new THREE.SphereGeometry(.28,24,18),mat(0x202a33,.22,.35),0,2.12,.22);
+ rp(new THREE.SphereGeometry(.23,24,16),mat(0x0d1218,.15,.25),0,2.18,.43);
+ rp(new THREE.BoxGeometry(.28,.12,.12),glow,0,2.12,.62);
+ rp(new THREE.CapsuleGeometry(.22,.55,6,12),mat(0x171f28,.42,.2),0,1.75,-.02,-.3);
+ rp(new THREE.BoxGeometry(.52,.13,.32),paint,0,1.78,.02,-.25);
+ for(let x of [-1,1]){
+  rp(new THREE.CapsuleGeometry(.09,.48,5,10),carbon,x*.25,1.69,.31,-.65,x*.35);
+  rp(new THREE.SphereGeometry(.105,12,10),mat(0x171b20),x*.46,1.58,.54);
+  rp(new THREE.CapsuleGeometry(.12,.48,5,10),mat(0x252e37),x*.18,1.3,-.12,.35,x*.12);
+  rp(new THREE.CapsuleGeometry(.1,.3,5,10),carbon,x*.19,1.02,-.43,-.25,x*.12);
+  rp(new THREE.BoxGeometry(.2,.12,.32),rubberSide,x*.2,.86,-.58);
+ }
+ // rider arms connect to grips
+ for(let x of [-1,1])tube([x*.2,1.88,.13],[x*.52,1.69,.55],.085,carbon);
+}
+
+buildBike();
+let pos=new THREE.Vector3(0,0,5),vel=new THREE.Vector3(),yaw=0,pitch=0,roll=0,air=0,grounded=true,boost=100,score=0,tricks=0,combo=0,camMode=0,night=false,sound=true,mapOpen=true;
+const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyC')toggleCam();if(e.code==='KeyR')reset();if(e.code==='Space'&&!e.repeat&&grounded){vel.y=8.5;grounded=false;air=0;toast('SEND IT!');}});addEventListener('keyup',e=>keys[e.code]=false);
+function reset(){pos.set(0,0,5);vel.set(0,0,0);yaw=0;pitch=0;roll=0;grounded=true;bike.rotation.set(0,0,0);toast('BIKE RESET');}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1300);}
+function toggleCam(){camMode=1-camMode;document.getElementById('camBtn').classList.toggle('active',camMode===0);document.getElementById('firstBtn').classList.toggle('active',camMode===1);}
+function selectBike(n){bikeIndex=(n+bikes.length)%bikes.length;buildBike();let b=bikes[bikeIndex];for(let [id,v] of [['bikeName',b.name],['bikeDesc',b.desc],['powerText',b.power+'%'],['topSpeed',b.top+' KM/H'],['handling',b.handling+' / 100']])document.getElementById(id).textContent=v;document.getElementById('powerBar').style.width=b.power+'%';}
+document.getElementById('prevBike').onclick=()=>selectBike(bikeIndex-1);document.getElementById('nextBike').onclick=()=>selectBike(bikeIndex+1);
+document.getElementById('camBtn').onclick=toggleCam;document.getElementById('firstBtn').onclick=toggleCam;document.getElementById('resetBtn').onclick=reset;
+document.getElementById('dayBtn').onclick=()=>setNight(false);document.getElementById('nightBtn').onclick=()=>setNight(true);
+function setNight(v){night=v;scene.background.set(v?0x080f20:0x9ab7c8);scene.fog.color.set(v?0x080f20:0x9ab7c8);sun.intensity=v?.35:3.2;document.getElementById('dayBtn').classList.toggle('active',!v);document.getElementById('nightBtn').classList.toggle('active',v);}
+document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent='SOUND: '+(sound?'ON':'OFF');};
+document.getElementById('mapBtn').onclick=e=>{mapOpen=!mapOpen;document.querySelector('.right').style.display=mapOpen?'block':'none';e.target.textContent='MAP: '+(mapOpen?'OPEN':'CLOSED');};
+document.getElementById('playBtn').onclick=()=>document.getElementById('start').style.display='none';document.getElementById('howBtn').onclick=()=>toast('WHEELIE: HOLD Q • FLIP: LEAN IN AIR');
+let last=performance.now(),wheelie=0,airStart=0;
+function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-last)/1000,.035);last=now;
+let forward=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));let speed=vel.dot(forward);let b=bikes[bikeIndex];
+let throttle=keys.KeyW||keys.ArrowUp,brake=keys.KeyS||keys.ArrowDown,steer=(keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0);
+let boosting=(keys.ShiftLeft||keys.ShiftRight)&&boost>0&&throttle;if(boosting)boost=Math.max(0,boost-32*dt);else boost=Math.min(100,boost+13*dt);
+let max=b.top/3.6*(boosting?1.35:1);if(throttle)vel.addScaledVector(forward,(boosting?28:17)*dt);if(brake)vel.addScaledVector(forward,-22*dt);
+vel.addScaledVector(forward,-speed*.72*dt);let side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));vel.addScaledVector(side,-vel.dot(side)*Math.min(1,dt*5));
+let steerPower=Math.min(1,Math.abs(speed)/5);yaw+=steer*dt*(1.5+steerPower*1.2)*(speed>=0?1:-1);
+let sp=vel.length();if(sp>max)vel.multiplyScalar(max/sp);
+if(!grounded){vel.y-=19*dt;air+=dt;if(keys.KeyQ)pitch=Math.min(.9,pitch+2.4*dt);if(keys.KeyE)pitch=Math.max(-.9,pitch-2.4*dt);if(steer)roll=THREE.MathUtils.lerp(roll,steer*.7,.08);}
+else{pitch=THREE.MathUtils.lerp(pitch,keys.KeyQ?-.35:0,.1);roll=THREE.MathUtils.lerp(roll,-steer*.18,.1);}
+pos.addScaledVector(vel,dt);if(pos.y<=0){if(!grounded&&air>.35){let pts=Math.round(air*120+Math.abs(pitch)*100+Math.abs(roll)*70);if(pts>45){score+=pts;tricks++;combo++;document.getElementById('score').textContent=String(score).padStart(6,'0');document.getElementById('tricks').textContent=tricks;document.getElementById('combo').textContent='+'+pts;document.getElementById('comboHint').textContent='Clean landing • combo x'+combo;toast('CLEAN LANDING  +'+pts);}}pos.y=0;vel.y=0;grounded=true;air=0;pitch=THREE.MathUtils.lerp(pitch,0,.5);}
+if(pos.y>0.02)grounded=false;
+let wheelieHeld=keys.KeyQ&&!grounded===false;wheelie=THREE.MathUtils.lerp(wheelie,keys.KeyQ&&grounded?.48:0,.12);
+bike.position.copy(pos);bike.rotation.set(pitch+wheelie, yaw, roll,'YXZ');bike.position.y+=.12+Math.sin(now*.012)*.025;for(const w of wheelMeshes)w.rotation.x+=speed*dt*1.7;
+let desired;if(camMode===0){desired=pos.clone().add(new THREE.Vector3(-Math.sin(yaw)*7,4.0,-Math.cos(yaw)*7));camera.position.lerp(desired,.09);camera.lookAt(pos.clone().add(new THREE.Vector3(0,1.1,0)));}else{let eye=pos.clone().add(new THREE.Vector3(0,2.0,0));camera.position.lerp(eye,.35);camera.lookAt(pos.clone().add(forward.clone().multiplyScalar(12)).add(new THREE.Vector3(0,1.5,0)));}
+document.getElementById('speed').innerHTML=Math.round(vel.length()*3.6)+' <small>KM/H</small>';
+renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script>
+</body></html>
