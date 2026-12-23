@@ -50,11 +50,12 @@ import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const bikes=[
  {brand:'SUR-RON',name:'Light Bee X',power:74,accel:1.10,handling:1.08,color:'#d7ff22',accent:'#89bb0d',kind:'compact'},
  {brand:'SUR-RON',name:'Ultra Bee',power:82,accel:1.03,handling:.98,color:'#f4a632',accent:'#d46116',kind:'enduro'},
- {brand:'STARK FUTURE',name:'VARG EX',power:100,accel:1.22,handling:1.00,color:'#ff503c',accent:'#c61f24',kind:'race'},
+ {brand:'STARK FUTURE',name:'VARG EX',power:100,accel:1.22,handling:1.00,color:'#ff503c',accent:'#c61f24',kind:'race',model:'/models/stark-varg-mx1/Stark.glb.gz'},
  {brand:'TALARIA',name:'Sting R MX4',power:81,accel:1.08,handling:1.05,color:'#8b79ff',accent:'#493cd1',kind:'compact'},
  {brand:'E RIDE PRO',name:'SS 3.0',power:93,accel:1.16,handling:.95,color:'#55eaff',accent:'#148fa8',kind:'race'},
  {brand:'ZERO',name:'FXE',power:88,accel:1.05,handling:1.12,color:'#f2f5f3',accent:'#687c7c',kind:'street'}
@@ -76,7 +77,8 @@ let selectedBike=0,selectedLoc=0,mode='3d',running=false,paused=false,score=0,co
 try{selectedBike=Math.min(bikes.length-1,Math.max(0,Number(localStorage.getItem('stunterBike')||0)));selectedLoc=Math.min(locations.length-1,Math.max(0,Number(localStorage.getItem('stunterLoc')||0)));mode=localStorage.getItem('stunterMode')==='2d'?'2d':'3d';best=Number(localStorage.getItem('stunterBest')||0)}catch(e){}
 const keys=new Set(),touch={left:false,right:false,brake:false,throttle:false,jump:false};
 const sim={speed:0,distance:0,lane:0,y:0,vy:0,grounded:true,lean:0,wheelie:0,heading:0,score:0,combo:1,air:0,trickTime:0,trickName:'',trickAxis:'z',trickSpin:0,spun:0,worldTime:0};
-let scene,camera,renderer,composer,bloom,worldRoot,bikeRoot,bikeModel,wheels=[],riderRoot,clock=new THREE.Clock();
+let scene,camera,renderer,composer,bloom,worldRoot,bikeRoot,bikeModel,wheels=[],riderRoot,clock=new THREE.Clock(),bikeBuildToken=0;
+const gltfLoader=new GLTFLoader(),modelCache=new Map();
 const v3=(x,y,z)=>new THREE.Vector3(x,y,z);
 function mat(color,metal=0,rough=.55,emissive=0){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:color,emissiveIntensity:emissive})}
 function box(parent,x,y,z,sx,sy,sz,material,rx=0,ry=0,rz=0){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
@@ -177,7 +179,23 @@ function buildWorld(){
 }
 function buildRideBike(){
  if(bikeRoot){scene.remove(bikeRoot)}
- const spec=bikes[selectedBike],built=makeBike(spec);bikeRoot=built.root;bikeModel=built;wheels=built.wheels;bikeRoot.position.set(0,0,0);scene.add(bikeRoot);
+ const spec=bikes[selectedBike],built=makeBike(spec),buildToken=++bikeBuildToken;bikeRoot=built.root;bikeModel=built;wheels=built.wheels;bikeRoot.position.set(0,0,0);scene.add(bikeRoot);
+ if(spec.model){loadGameModel(spec.model).then(model=>{
+  if(buildToken!==bikeBuildToken||selectedBike<0||bikes[selectedBike]!==spec)return;
+  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;o.material.needsUpdate=true}}});
+  model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  const scale=Math.min(1.42/size.x,1.42/size.y,.48/size.z),normalized=new THREE.Group();normalized.add(model);normalized.scale.setScalar(scale);normalized.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+  const oriented=new THREE.Group();oriented.rotation.y=-Math.PI/2;oriented.add(normalized);
+  built.root.remove(built.body);built.root.add(oriented);built.body=oriented;built.wheels=[];wheels=[];
+ }).catch(err=>console.warn('Stark VARG model failed to load; using the built-in bike model.',err));}
+}
+async function loadGameModel(path){
+ if(modelCache.has(path))return modelCache.get(path).clone(true);
+ if(!('DecompressionStream'in window))throw new Error('This browser cannot decompress the optimized GLB file');
+ const pieces=await Promise.all(Array.from({length:19},(_,i)=>fetch(path+'.part'+String(i).padStart(2,'0')).then(r=>{if(!r.ok)throw new Error('Model part '+i+' failed to load: '+r.status);return r.arrayBuffer()})));
+ const bytes=new Uint8Array(pieces.reduce((total,p)=>total+p.byteLength,0));let offset=0;for(const part of pieces){bytes.set(new Uint8Array(part),offset);offset+=part.byteLength}
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),buffer=await new Response(stream).arrayBuffer();
+ const sceneAsset=await new Promise((resolve,reject)=>gltfLoader.parse(buffer,'',gltf=>resolve(gltf.scene),reject));modelCache.set(path,sceneAsset);return sceneAsset.clone(true);
 }
 function updateSelections(){
  $('#bikeCards').innerHTML=bikes.map((b,i)=>'<button class="bikeCard '+(i===selectedBike?'active':'')+'" style="--accent:'+b.color+'" data-bike="'+i+'"><i></i><small>'+b.brand+'</small><b>'+b.name+'</b><em>'+b.power+' KW · '+Math.round(58+b.power*.18)+' KM/H</em></button>').join('');
