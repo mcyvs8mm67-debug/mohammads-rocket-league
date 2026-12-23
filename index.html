@@ -734,6 +734,23 @@ function updateCamera(dt,now){
  camera.position.lerp(desired,1-Math.exp(-dt*(crashed?8:5.8)));camera.lookAt(chaseTarget);
 }
 function updateUI(horizontal){$('speed').innerHTML=Math.round(horizontal*2.23694)+' <small>MPH</small>';$('cash').textContent='$'+cash.toLocaleString();$('batteryText').textContent=Math.round(battery)+'%';$('batteryGauge').style.width=battery+'%';$('boostText').textContent=Math.round(boost)+'%';$('boostGauge').style.width=boost+'%';$('angleText').textContent=Math.round(wheelieAngle*180/Math.PI)+'°';$('modeText').textContent=modes[modeIndex].name;$('tcText').textContent=traction?'ON':'OFF';$('comboTop').textContent='x'+comboMult.toFixed(1);}
+function updateBikeVisual(dt,now,steer=0){
+ const signedSpeed=velocity.dot(forward),targetOmega=signedSpeed/.57;
+ frontWheelOmega=THREE.MathUtils.damp(frontWheelOmega,targetOmega,14,dt);
+ rearWheelOmega=THREE.MathUtils.damp(rearWheelOmega,targetOmega,14,dt);
+ if(wheelGroups[0])wheelGroups[0].rotation.x-=rearWheelOmega*dt;
+ if(wheelGroups[1])wheelGroups[1].rotation.x-=frontWheelOmega*dt;
+ if(activeGlbWheels.rear)activeGlbWheels.rear.rotation.x-=rearWheelOmega*dt;
+ if(activeGlbWheels.front)activeGlbWheels.front.rotation.x-=frontWheelOmega*dt;
+ if(activeGlbFork)activeGlbFork.rotation.x=THREE.MathUtils.damp(activeGlbFork.rotation.x,steer*.08,7,dt);
+ const rideBob=grounded?Math.sin(now*.012)*Math.min(.016,Math.abs(signedSpeed)*.00024):0;
+ bike.position.copy(bikePos);bike.position.y+=vertical+rideBob;
+ bike.rotation.order='YXZ';
+ bike.rotation.y=yaw+(grounded?0:airSpin*.18);
+ bike.rotation.x=THREE.MathUtils.damp(bike.rotation.x,pitch-wheelieAngle+stoppieAngle,12,dt);
+ bike.rotation.z=THREE.MathUtils.damp(bike.rotation.z,roll+stuntLean+steer*.035,8,dt);
+ updateRider(dt);
+}
 function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(now-lastIdleRender<33)return;lastIdleRender=now;if(!started){bike.position.set(0,.05,0);bike.rotation.y=0;updateCamera(Math.max(dt,.016),now);}renderer.render(scene,viewMode==='2d'?camera2D:camera);return;}
  if(crashed){crashTimer+=dt;if(crashTimer>3.2){crashed=false;resetBike();}dt*=slowMo;}
  const b=bikes[bikeIndex],boosting=(keys.ShiftLeft||keys.ShiftRight)&&boost>0&&(keys.KeyD||keys.ArrowRight),throttle=keys.KeyD||keys.ArrowRight,brake=keys.KeyA||keys.ArrowLeft,steer=viewMode==='2d'?0:(keys.KeyL?1:0)-(keys.KeyJ?1:0);const m=modes[modeIndex];
