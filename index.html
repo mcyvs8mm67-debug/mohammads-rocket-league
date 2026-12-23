@@ -7,8 +7,9 @@
 :root{--lime:#caff38;--cyan:#67ddff;--orange:#ff9d45;--ink:#080d13;--glass:rgba(8,14,21,.82);--line:rgba(255,255,255,.15);--muted:#9aa9b7}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d13;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-variant-numeric:tabular-nums}button,input{font:inherit}button{color:#fff;background:#15212c;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:11px;font-weight:850;letter-spacing:.07em;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:hover{border-color:var(--lime);transform:translateY(-1px)}button.primary{background:var(--lime);border-color:var(--lime);color:#10160a}button.active{background:#29381d;border-color:var(--lime);color:#fff}button:disabled{opacity:.4;cursor:not-allowed;transform:none}#game{position:fixed;inset:0}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(145%);box-shadow:0 15px 44px #0007,inset 0 1px #ffffff0a;border-radius:15px}.brand{font-size:clamp(17px,2.4vw,27px);font-style:italic;font-weight:1000;letter-spacing:.08em;text-shadow:0 4px 18px #000}.brand span{color:var(--lime)}.kicker{font-size:9px;font-weight:850;letter-spacing:.23em;color:#a6b5c2;margin-top:3px}.top{position:absolute;top:15px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.topright{display:flex;gap:7px;align-items:stretch;justify-content:flex-end}.metric{min-width:78px;text-align:center;padding:8px 10px}.metric label{display:block;color:#9eacb8;font-size:8px;letter-spacing:.16em;font-weight:900}.metric b{display:block;font-size:16px;margin-top:2px}.metric.speed{min-width:122px}.metric.speed b{font-size:30px;line-height:1;color:var(--lime)}.metric.speed small{font-size:9px;color:#aab7c0;letter-spacing:.12em}
 .nav{position:absolute;top:78px;left:18px;display:flex;gap:6px;pointer-events:auto}.nav button{background:#08121bdc;padding:9px 12px;font-size:9px}.panel{position:absolute;top:125px;width:226px;padding:13px;pointer-events:auto}.panel.left{left:18px}.panel.right{right:18px}.panel h3{font-size:10px;letter-spacing:.2em;color:var(--lime);margin:0 0 11px}.machine{font-size:19px;letter-spacing:.03em;font-weight:1000}.muted{font-size:10px;line-height:1.5;color:var(--muted)}.kv{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:9px;color:#bdc9d1}.kv b{color:#fff}.gauge{height:5px;background:#26313b;border-radius:9px;margin-top:5px;overflow:hidden}.gauge i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#6c9e29,var(--lime));box-shadow:0 0 12px #caff3866}.gauge.cyan i{background:linear-gradient(90deg,#147ba0,var(--cyan))}.tinyhead{font-size:8px;letter-spacing:.19em;font-weight:900;color:#80909e;margin:12px 0 5px}.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.btnrow button{flex:1;padding:8px 6px;font-size:9px}.combo{font-weight:1000;color:var(--lime);font-size:21px}.minimap{width:100%;height:94px;display:block;background:#101b23;border:1px solid #ffffff18;border-radius:9px;margin-top:6px}.hint{position:absolute;bottom:14px;left:18px;max-width:325px;padding:11px 13px;border-radius:12px;background:#071019dc;border:1px solid #ffffff1e;color:#b4c0ca;font-size:9px;line-height:1.65;pointer-events:auto}.hint b{color:var(--lime)}.bottom{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto;white-space:nowrap}.bottom button{background:#071019e8;font-size:9px;padding:9px 12px}.toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);opacity:0;transition:.2s;border:1px solid var(--lime);background:#09131df2;padding:12px 20px;border-radius:12px;font-size:12px;font-weight:1000;letter-spacing:.12em;box-shadow:0 12px 40px #0008;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(120deg,rgba(3,7,11,.74),rgba(7,13,20,.57));backdrop-filter:blur(5px);padding:16px}.overlay.hidden{display:none}.hero{width:min(690px,95vw);padding:clamp(22px,4vw,38px);border:1px solid #ffffff28;border-radius:24px;background:linear-gradient(145deg,rgba(13,22,31,.93),rgba(5,10,16,.94));box-shadow:0 30px 120px #000b}.hero h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.065em;line-height:.85;margin:14px 0}.hero h1 span{color:var(--lime)}.hero p{font-size:13px;line-height:1.65;color:#b1bec8;max-width:520px}.hero .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.hero .primary{font-size:12px;padding:14px 20px}.hero .fine{font-size:9px;color:#7e8c99;margin-top:16px}.modal{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:16px;background:#03070cce;backdrop-filter:blur(12px)}.modal.show{display:grid}.modal-card{width:min(920px,97vw);max-height:92vh;overflow:auto;padding:20px;border:1px solid #ffffff28;border-radius:20px;background:linear-gradient(145deg,#131f2a,#080e14);box-shadow:0 30px 120px #000c}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.modal-head h2{margin:3px 0 0;font-size:25px;font-style:italic;letter-spacing:.04em}.modal-head h2 span{color:var(--lime)}.garage-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.bike-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.bike-card{padding:12px;text-align:left;border-radius:12px;background:#0d1720;border:1px solid #ffffff1c}.bike-card.selected{border-color:var(--lime);background:#1a2719}.bike-card strong{display:block;font-size:11px}.bike-card small{display:block;color:#93a1ad;font-size:9px;line-height:1.45;margin-top:5px}.bike-glyph{height:34px;color:var(--lime);font-size:25px}.garage-section{padding:13px;border:1px solid #ffffff18;background:#0b141d;border-radius:13px;margin-bottom:9px}.garage-section h4{margin:0 0 10px;font-size:9px;letter-spacing:.16em;color:var(--lime)}.control{margin:10px 0}.control label{display:flex;justify-content:space-between;gap:8px;color:#c1ccd4;font-size:10px;margin-bottom:6px}.control output{color:var(--lime);font-weight:900}input[type=range]{width:100%;accent-color:var(--lime)}input[type=color]{width:35px;height:28px;padding:0;border:0;background:none;cursor:pointer}.color-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.color-row label{display:flex;align-items:center;gap:8px;color:#aebac4;font-size:9px}.upgrade-note{color:#788794;font-size:9px;line-height:1.5;margin-top:7px}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.challenge{padding:14px;background:#0c151e;border:1px solid #ffffff1b;border-radius:13px}.challenge strong{font-size:12px}.challenge p{min-height:55px;color:#a3b0ba;font-size:10px;line-height:1.5}.challenge span{display:block;color:var(--lime);font-weight:950;font-size:11px;margin:8px 0}.pause-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pause-grid .garage-section{margin:0}.settings-note{font-size:9px;color:#85939e;line-height:1.5;margin-top:12px}.controls-list{columns:2;column-gap:24px;color:#b4c0c9;font-size:10px;line-height:1.9}.controls-list b{color:var(--lime);display:inline-block;min-width:90px}.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.mobile-controls{display:none;position:absolute;left:12px;right:12px;bottom:68px;justify-content:space-between;pointer-events:none}.mobile-group{display:flex;gap:7px;pointer-events:auto}.mobile-controls button{width:51px;height:51px;border-radius:50%;padding:0;background:#07121dd9;border:1px solid #ffffff55;font-size:10px;touch-action:none;user-select:none}.mobile-controls button.held{background:#34451f;border-color:var(--lime)}.crash-banner{position:absolute;top:39%;left:50%;transform:translateX(-50%);text-align:center;display:none;text-shadow:0 3px 20px #000}.crash-banner.show{display:block}.crash-banner strong{font-size:clamp(30px,6vw,60px);color:#ff6c45;font-style:italic}.crash-banner div{font-size:11px;letter-spacing:.15em;color:#fff}
+.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(120deg,rgba(3,7,11,.74),rgba(7,13,20,.57));backdrop-filter:blur(5px);padding:16px}.overlay.hidden{display:none}.hero{width:min(690px,95vw);padding:clamp(22px,4vw,38px);border:1px solid #ffffff28;border-radius:24px;background:linear-gradient(145deg,rgba(13,22,31,.93),rgba(5,10,16,.94));box-shadow:0 30px 120px #000b}.hero h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.065em;line-height:.85;margin:14px 0}.hero h1 span{color:var(--lime)}.hero p{font-size:13px;line-height:1.65;color:#b1bec8;max-width:520px}.hero .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.hero .primary{font-size:12px;padding:14px 20px}.hero .fine{font-size:9px;color:#7e8c99;margin-top:16px}.viewChooser{display:flex;gap:8px;margin-top:14px}.viewChooser button{flex:1;padding:11px 9px;background:#0b151f;border-color:#ffffff28}.viewChooser button.active{background:#26371d;border-color:var(--lime);color:#f7ffef}@media(max-width:520px){.viewChooser button{font-size:9px;padding:10px 5px}}.modal{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:16px;background:#03070cce;backdrop-filter:blur(12px)}.modal.show{display:grid}.modal-card{width:min(920px,97vw);max-height:92vh;overflow:auto;padding:20px;border:1px solid #ffffff28;border-radius:20px;background:linear-gradient(145deg,#131f2a,#080e14);box-shadow:0 30px 120px #000c}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.modal-head h2{margin:3px 0 0;font-size:25px;font-style:italic;letter-spacing:.04em}.modal-head h2 span{color:var(--lime)}.garage-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.bike-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.bike-card{padding:12px;text-align:left;border-radius:12px;background:#0d1720;border:1px solid #ffffff1c}.bike-card.selected{border-color:var(--lime);background:#1a2719}.bike-card strong{display:block;font-size:11px}.bike-card small{display:block;color:#93a1ad;font-size:9px;line-height:1.45;margin-top:5px}.bike-glyph{height:34px;color:var(--lime);font-size:25px}.garage-section{padding:13px;border:1px solid #ffffff18;background:#0b141d;border-radius:13px;margin-bottom:9px}.garage-section h4{margin:0 0 10px;font-size:9px;letter-spacing:.16em;color:var(--lime)}.control{margin:10px 0}.control label{display:flex;justify-content:space-between;gap:8px;color:#c1ccd4;font-size:10px;margin-bottom:6px}.control output{color:var(--lime);font-weight:900}input[type=range]{width:100%;accent-color:var(--lime)}input[type=color]{width:35px;height:28px;padding:0;border:0;background:none;cursor:pointer}.color-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.color-row label{display:flex;align-items:center;gap:8px;color:#aebac4;font-size:9px}.upgrade-note{color:#788794;font-size:9px;line-height:1.5;margin-top:7px}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.challenge{padding:14px;background:#0c151e;border:1px solid #ffffff1b;border-radius:13px}.challenge strong{font-size:12px}.challenge p{min-height:55px;color:#a3b0ba;font-size:10px;line-height:1.5}.challenge span{display:block;color:var(--lime);font-weight:950;font-size:11px;margin:8px 0}.pause-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pause-grid .garage-section{margin:0}.settings-note{font-size:9px;color:#85939e;line-height:1.5;margin-top:12px}.controls-list{columns:2;column-gap:24px;color:#b4c0c9;font-size:10px;line-height:1.9}.controls-list b{color:var(--lime);display:inline-block;min-width:90px}.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.mobile-controls{display:none;position:absolute;left:12px;right:12px;bottom:68px;justify-content:space-between;pointer-events:none}.mobile-group{display:flex;gap:7px;pointer-events:auto}.mobile-controls button{width:51px;height:51px;border-radius:50%;padding:0;background:#07121dd9;border:1px solid #ffffff55;font-size:10px;touch-action:none;user-select:none}.mobile-controls button.held{background:#34451f;border-color:var(--lime)}.crash-banner{position:absolute;top:39%;left:50%;transform:translateX(-50%);text-align:center;display:none;text-shadow:0 3px 20px #000}.crash-banner.show{display:block}.crash-banner strong{font-size:clamp(30px,6vw,60px);color:#ff6c45;font-style:italic}.crash-banner div{font-size:11px;letter-spacing:.15em;color:#fff}
 details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245px;pointer-events:auto;background:#08111cdb;border:1px solid #ffffff22;border-radius:11px;padding:8px 10px;color:#aebbc6;font-size:9px}details summary{cursor:pointer;font-weight:900;letter-spacing:.12em;color:var(--lime)}details .controls-list{margin-top:7px;columns:1}
+.spot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.spot-card{min-height:82px;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:14px;background:linear-gradient(135deg,#17232d,#0a1219);border:1px solid #ffffff1c;border-radius:12px}.spot-card.selected{border-color:var(--lime);background:linear-gradient(135deg,#26331d,#101a12)}.spot-number{font-size:10px;color:var(--lime);font-weight:950;letter-spacing:.14em}.spot-card strong{display:block;font-size:11px}.spot-card small{display:block;color:#8d9ca7;font-size:9px;line-height:1.4;margin-top:5px}.spot-current{margin:0 0 13px;color:#b1bdc7;font-size:11px}.hero{position:relative}.hero:after{content:"";position:absolute;right:0;top:0;width:38%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 100% 45%,rgba(202,255,56,.10),transparent 68%);border-radius:inherit}.hero>*{position:relative;z-index:1}.nav{flex-wrap:wrap;max-width:calc(100vw - 36px)}@media(max-width:760px){.spot-grid{gap:6px}.spot-card{min-height:72px;padding:10px}.nav{max-width:calc(100vw - 18px)}.nav button{font-size:7px;padding:6px 7px}}
 @media(max-width:760px){.top{top:8px;left:9px;right:9px}.brand{font-size:16px}.kicker{font-size:7px}.metric{min-width:51px;padding:6px 6px}.metric label{font-size:7px}.metric b{font-size:12px}.metric.speed{min-width:74px}.metric.speed b{font-size:21px}.nav{top:62px;left:9px}.nav button{padding:7px 8px;font-size:8px}.panel{top:102px;width:165px;padding:9px}.panel.left{left:9px}.panel.right{right:9px}.machine{font-size:14px}.muted{font-size:8px}.kv{font-size:8px;margin-top:6px}.btnrow button{font-size:8px;padding:7px 4px}.minimap{height:70px}.hint{display:none}.bottom{bottom:8px}.bottom button{font-size:8px;padding:7px 8px}.mobile-controls{display:flex}.controls-details{display:none}.challenge-grid{grid-template-columns:1fr}.garage-layout{grid-template-columns:1fr}.bike-grid{grid-template-columns:repeat(3,1fr)}.pause-grid{grid-template-columns:1fr}.modal-card{padding:13px}.modal-head h2{font-size:20px}}
 @media(max-width:440px){.panel.right{display:none}.panel.left{width:150px}.metric:nth-child(1){display:none}.topright{gap:4px}.nav{top:56px}.nav button{padding:6px}.garage-grid{grid-template-columns:repeat(2,1fr)}.bike-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:44px}}
 
@@ -19,7 +20,7 @@ details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245p
 .top{z-index:3}
 .metric{background:rgba(10,19,27,.58);border-color:rgba(255,255,255,.25)}
 .brand{text-shadow:0 2px 8px #1b2b38}
-#hud:after{content:'SIDE PROFILE  /  LIVE BIKE VIEW';position:absolute;left:50%;top:82px;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.24em;color:#f2f8fb;text-shadow:0 1px 8px #233746;pointer-events:none;white-space:nowrap}
+#hud:after{content:attr(data-view);position:absolute;left:50%;top:82px;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.24em;color:#f2f8fb;text-shadow:0 1px 8px #233746;pointer-events:none;white-space:nowrap}
 @media(max-width:760px){.nav{top:58px;left:9px}.bottom{bottom:8px}.top{top:8px;left:9px;right:9px}#hud:after{top:89px;font-size:8px}}
 
 </style>
@@ -30,7 +31,7 @@ details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245p
   <div class="top"><div><div class="brand">MOHAMMAD <span>STUNTERS</span></div><div class="kicker">ELECTRIC FREERIDE / CITY STUNT DIVISION</div></div>
     <div class="topright"><div class="metric glass"><label>CASH</label><b id="cash">$2,500</b></div><div class="metric glass"><label>BEST SCORE</label><b id="bestScore">000000</b></div><div class="metric glass"><label>COMBO</label><b id="comboTop">x1.0</b></div><div class="metric speed glass"><label>SPEED / MPH</label><b id="speed">0 <small>MPH</small></b></div></div>
   </div>
-  <div class="nav"><button id="garageOpen">GARAGE</button><button id="eventsOpen">EVENTS</button><button id="pauseOpen">PAUSE</button><button data-href="/stunters.html" onclick="location.href=this.dataset.href">DOCKYARD RUN</button></div>
+  <div class="nav"><button id="garageOpen">GARAGE</button><button id="spotOpen">SPOT: CONTAINER DOCKS</button><button id="eventsOpen">EVENTS</button><button id="pauseOpen">PAUSE</button></div>
   <div class="panel left glass"><h3>BIKE STATUS</h3><div class="machine" id="bikeName">VOLT X PRO</div><div class="muted" id="bikeInfo">Electric freeride build · 72V class</div>
     <div class="kv"><span>BATTERY</span><b id="batteryText">100%</b></div><div class="gauge"><i id="batteryGauge"></i></div>
     <div class="kv"><span>BOOST</span><b id="boostText">100%</b></div><div class="gauge cyan"><i id="boostGauge"></i></div>
@@ -46,13 +47,13 @@ details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245p
   <div class="hint"><b>RIDE</b> &nbsp; D / → throttle · A / ← rear brake · J / L steer · SPACE / UP wheelie · DOWN balance the front<br><b>TRICKS</b> &nbsp; W Seat Stand · S Knee Knock · X Knee Switch · F Side Saddle · V Foot Over Bar<br>G Bike Surf · Z Rear Leg Drag · E Throttle Hand Off · Q Brake Hand Off · R No-Hander · H Superman · U Nac Nac · I Can Can · O Tabletop · B Whip · N Heel Clicker · M Bar Hop</div>
   <details class="controls-details"><summary>CONTROLS CHEAT SHEET</summary><div class="controls-list"><b>D / →</b> Throttle<br><b>A / ←</b> Rear brake<br><b>J / L</b> Steer left / right<br><b>SPACE / UP</b> Hold with throttle: wheelie<br><b>DOWN</b> Lower the front / balance it<br><b>Hold A</b> + speed: stoppie<br><b>SPACE + D</b> Stronger wheelie lift<br><b>W</b> Seat Stand<br><b>S</b> Knee Knock<br><b>X</b> Knee Switch<br><b>F</b> Side Saddle<br><b>V</b> Foot Over Bar<br><b>G</b> Bike Surf<br><b>Z</b> Rear Leg Drag<br><b>E</b> Throttle Hand Off<br><b>Q</b> Brake Hand Off<br><b>R</b> No-Hander / reset after bail<br><b>H / U / I</b> Superman / Nac Nac / Can Can<br><b>O / B</b> Tabletop / Whip<br><b>N / M</b> Heel Clicker / Bar Hop<br><b>Y / K</b> No Footer / Candy Bar<br><b>6 / 7 / 8</b> Kiss of Death / Lazy Boy / Turndown<br><b>1 / 2 / 3</b> Eco / Sport / Modded<br><b>T</b> Traction Control<br><b>C</b> Camera<br><b>SHIFT</b> Boost<br><b>ESC / P</b> Pause<br><b>Mouse / touch</b> menus</div></details>
   <div class="mobile-controls"><div class="mobile-group"><button data-key="KeyJ">LEFT</button><button data-key="KeyL">RIGHT</button></div><div class="mobile-group"><button data-key="KeyA">BRAKE</button><button data-key="Space">WHEELIE</button><button data-key="KeyD">GO</button><button data-trick="SEAT STAND" id="mobileTrick">TRICK 1/15</button></div></div>
-  <div class="bottom"><button id="resetRide">RESET BIKE</button><button id="modeNext">MODE: SPORT</button><button id="tcToggle">TC: ON</button></div>
+  <div class="bottom"><button id="resetRide">RESET BIKE</button><button id="modeNext">MODE: SPORT</button><button id="tcToggle">TC: ON</button><button id="viewToggle">VIEW: 2D</button></div>
   <div class="toast" id="toast">CLEAN LANDING</div><div class="crash-banner" id="crashBanner"><strong>BAIL OUT</strong><div>PRESS R TO GET BACK UP</div></div>
 </div>
 
-<div class="overlay" id="mainMenu"><div class="hero"><div class="kicker">THE CITY IS YOUR PLAYGROUND</div><h1>MOHAMMAD<br><span>STUNTERS.</span></h1><p>A side-on electric dirt-bike stunt ride through an endless container-port road. Thread past traffic, hit ramps, pull wheelies, and chain tricks into huge combos.</p><div class="row"><button class="primary" id="startRide">START RIDING</button><button id="menuGarage">OPEN GARAGE</button><button id="menuControls">CONTROLS</button></div><p class="fine">Original fictional game world and custom bike builds. Real-world brand names and licensed bike models are not implied. Best played with a keyboard on a modern desktop browser; touch ride controls are included for mobile.</p></div></div>
+<div class="overlay" id="mainMenu"><div class="hero"><div class="kicker">ELECTRIC FREERIDE / PICK YOUR LINE</div><h1>MOHAMMAD<br><span>STUNTERS.</span></h1><p>Build your bike, choose a spot, and ride. Hold the wheelie line in 2D or take the full freeride camera into jumps and rider tricks.</p><div class="viewChooser" aria-label="Ride view"><button id="view2dBtn">2D WHEELIE</button><button id="view3dBtn">3D FREERIDE</button></div><div class="row"><button class="primary" id="startRide">START RIDING</button><button id="menuGarage">BIKES / GARAGE</button><button id="menuSpots">RIDE SPOTS</button><button id="menuControls">HOW TO RIDE</button></div><p class="fine" id="menuSpotLabel">CURRENT SPOT / CONTAINER DOCKS</p></div></div>
 
-<div class="modal" id="garageModal"><div class="modal-card"><div class="modal-head"><div><div class="kicker">WORKSHOP / SETUP / CUSTOM BUILDS</div><h2>THE <span>GARAGE</span></h2></div><button data-close="garageModal">CLOSE ✕</button></div><div class="garage-layout"><div><div class="tinyhead">CHOOSE YOUR MACHINE</div><div class="bike-grid" id="bikeGrid"></div></div><div>
+<div class="modal" id="garageModal"><div class="modal-card"><div class="modal-head"><div><div class="kicker">WORKSHOP / SETUP / CUSTOM BUILDS</div><h2>THE <span>GARAGE</span></h2></div><button data-close="garageModal">CLOSE ✕</button></div><div class="garage-layout"><div><div class="tinyhead">CHOOSE YOUR MACHINE</div><p class="muted">The Stark Varg uses your imported 3D model. Other bikes are playable handling builds.</p><div class="bike-grid" id="bikeGrid"></div></div><div>
   <div class="garage-section"><h4>PERFORMANCE UPGRADES</h4>
    <div class="control"><label>Battery voltage <output id="voltageOut">72V</output></label><input id="voltageUpgrade" type="range" min="0" max="5" step="1" value="0"></div>
    <div class="control"><label>Controller torque <output id="torqueOut">LEVEL 1</output></label><input id="torqueUpgrade" type="range" min="1" max="5" step="1" value="1"></div>
@@ -78,6 +79,8 @@ details.controls-details{position:absolute;right:18px;bottom:14px;max-width:245p
  </div><p class="muted" id="eventStatus" style="margin-top:15px">Choose an event to begin. Finish it to earn cash.</p></div></div>
 
 
+<div class="modal" id="spotsModal"><div class="modal-card" style="max-width:760px"><div class="modal-head"><div><div class="kicker">10 LINES / 10 DIFFERENT BACKDROPS</div><h2>CHOOSE YOUR <span>SPOT</span></h2></div><button data-close="spotsModal">CLOSE ✕</button></div><p class="spot-current" id="spotCurrent">CURRENT SPOT / CONTAINER DOCKS</p><div class="spot-grid" id="spotGrid"></div></div></div>
+
 <div class="modal" id="controlsModal"><div class="modal-card" style="max-width:760px"><div class="modal-head"><div><div class="kicker">QUICK REFERENCE / KEYBOARD</div><h2>RIDE <span>CONTROLS</span></h2></div><button data-close="controlsModal">CLOSE ✕</button></div><div class="controls-list"><b>D / RIGHT</b> Throttle<br><b>A / LEFT</b> Rear brake<br><b>J / L</b> Steer left / right<br><b>SPACE</b> Wheelie / lift front wheel<br><b>Hold A</b> + speed: Stoppie<br><b>W / UP</b> Seat Stand<br><b>S / DOWN</b> Knee Knock<br><b>X</b> Knee Switch<br><b>F</b> Side Saddle<br><b>V</b> Foot Over Bar<br><b>G</b> Bike Surf<br><b>Z</b> Rear Leg Drag<br><b>E</b> Throttle Hand Off<br><b>Q</b> Brake Hand Off<br><b>R</b> No-Hander; after bail, reset<br><b>1 / 2 / 3</b> Eco / Sport / 500 MPH Modded<br><b>T</b> Traction Control<br><b>C</b> Camera cycling<br><b>SHIFT</b> Boost<br><b>ESC / P</b> Pause<br></div><div class="modal-actions"><button class="primary" data-close="controlsModal">GOT IT</button></div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -95,22 +98,45 @@ let riderRoot=null, activeGlbBike=null, activeGlbWheels={front:null,rear:null}, 
 let riderGlbTemplate=null,riderGlbClips=[],activeGlbRider=null,glbRiderMixer=null,glbRiderAction=null,glbRiderActionName='';
 const worldGlbInstances=[],WORLD_GLB_LOOP=2340;let worldRoadLoaded=false,worldCityLoaded=false,worldTrafficLoaded=false;
 const bikeGlbAssets=[
- {name:'LIGHTWEIGHT E-DIRT',url:'https://www.innerscene.com/api/library/lightweight-electric-dirt-bike-19-in-wheels-643a42ca/download'},
- {name:'ELECTRIC ENDURO',url:'https://www.innerscene.com/api/library/electric-enduro-motorcycle-with-headlight-1e06e209/download'},
- {name:'MX FREERIDE',url:'https://tevy.dev/models/dirt-bike/v1/lod1.glb'}
+ {name:'LIGHTWEIGHT E-DIRT PROFILE',url:'https://www.innerscene.com/api/library/lightweight-electric-dirt-bike-19-in-wheels-643a42ca/download'},
+ {name:'ELECTRIC ENDURO PROFILE',url:'https://www.innerscene.com/api/library/electric-enduro-motorcycle-with-headlight-1e06e209/download'},
+ {name:'MX FREERIDE PROFILE',url:'https://tevy.dev/models/dirt-bike/v1/lod1.glb'},
+ {name:'STARK VARG MX1 · MESHY GLB',baseUrl:'/models/stark-varg-mx1/Stark.glb.gz.part',parts:19,rotationY:-Math.PI/2}
 ];
-const bikeGlbMap=[0,2,1,0,1,2,2,0];
+const bikeGlbMap=[3,0,1,0,1,0,2,1];
 function getGLB(url){
  if(!glbCache.has(url))glbCache.set(url,gltfLoader.loadAsync(url).catch(err=>{glbCache.delete(url);throw err;}));
  return glbCache.get(url);
 }
+function getBikeGLB(asset){
+ if(!asset.parts)return getGLB(asset.url);
+ const key=asset.baseUrl;
+ if(!glbCache.has(key)){
+  const pending=(async()=>{
+   const pieces=await Promise.all(Array.from({length:asset.parts},async(_,i)=>{
+    const response=await fetch(asset.baseUrl+String(i).padStart(2,'0'),{cache:'force-cache'});
+    if(!response.ok)throw new Error('Bike model chunk '+(i+1)+' failed to load: '+response.status);
+    return new Uint8Array(await response.arrayBuffer());
+   }));
+   const total=pieces.reduce((n,p)=>n+p.byteLength,0),packed=new Uint8Array(total);let offset=0;
+   for(const piece of pieces){packed.set(piece,offset);offset+=piece.byteLength;}
+   if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot decompress the game model');
+   const binary=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+   return new Promise((resolve,reject)=>gltfLoader.parse(binary,'/models/stark-varg-mx1/',resolve,reject));
+  })().catch(err=>{glbCache.delete(key);throw err;});
+  glbCache.set(key,pending);
+ }
+ return glbCache.get(key);
+}
 const storage = { read(){try{return JSON.parse(localStorage.getItem('mohammadStuntersSave')||'{}')}catch{return {}}}, write(v){try{localStorage.setItem('mohammadStuntersSave',JSON.stringify(v))}catch{}} };
 const saved = storage.read();
+let viewMode=saved.viewMode==='3d'?'3d':'2d';let locationIndex=Math.max(0,Number(saved.locationIndex)||0);
 const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.42;
 $('game').appendChild(renderer.domElement);
 const scene = new THREE.Scene();scene.background=new THREE.Color(0x9aafbd);scene.fog=new THREE.FogExp2(0x9aafbd,.00048);
 const camera = new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,2200);
+const camera2D = new THREE.OrthographicCamera(-5,5,3,-3,.1,2200);
 const hemi=new THREE.HemisphereLight(0xf2f8ff,0x65717c,2.35);scene.add(hemi);
 const moonSun=new THREE.DirectionalLight(0xffedda,3.15);moonSun.position.set(-95,125,-65);moonSun.castShadow=true;moonSun.shadow.mapSize.set(2048,2048);moonSun.shadow.camera.left=-100;moonSun.shadow.camera.right=100;moonSun.shadow.camera.top=150;moonSun.shadow.camera.bottom=-150;moonSun.shadow.bias=-.0004;scene.add(moonSun);
 const fillLight=new THREE.DirectionalLight(0xc5e2f6,1.35);fillLight.position.set(70,28,70);scene.add(fillLight);
@@ -180,19 +206,52 @@ addPortModel('https://tevy.dev/models/container-stack-20-ft-three-high/v1/lod2.g
 addPortModel('https://tevy.dev/models/harbour-crane/v2/lod2.glb',
  [{x:86,z:430,rot:0,scale:.76},{x:-86,z:1120,rot:Math.PI,scale:.76}],1);
 
+// Location backdrops use the same ride line but give each spot its own skyline, lights and palette.
+const rideSpots=[
+ {name:'CONTAINER DOCKS',short:'DOCKS',type:'docks',desc:'Freight stacks, cranes and wide port roads.',day:0x91a9b7,night:0x344759,road:0x343d46,ground:0x18232a},
+ {name:'UNDERPASS',short:'UNDERPASS',type:'underpass',desc:'Concrete arches, tunnel lights and a tight line.',day:0x75828d,night:0x283540,road:0x262d34,ground:0x161d23},
+ {name:'BEACH BOULEVARD',short:'BEACH',type:'beach',desc:'Coastal palms, blue water and a sunset road.',day:0xb6c6c2,night:0x3a6470,road:0x55575a,ground:0x9a896d},
+ {name:'SUNSET CLIFFS',short:'CLIFFS',type:'cliffs',desc:'Rock walls above the ocean and long jumps.',day:0xd49a7b,night:0x533f55,road:0x48434a,ground:0x675448},
+ {name:'DOWNTOWN STRIP',short:'DOWNTOWN',type:'downtown',desc:'Neon storefronts and dense city blocks.',day:0x8796a5,night:0x252e4c,road:0x30353e,ground:0x1b232c},
+ {name:'HIGHWAY',short:'HIGHWAY',type:'highway',desc:'Open lanes, guardrails and overhead signs.',day:0xaab9c5,night:0x35465d,road:0x363c43,ground:0x26313a},
+ {name:'DOKU CITY',short:'DOKU CITY',type:'doku',desc:'Bright gates, tall towers and electric blue light.',day:0x91aab7,night:0x253f59,road:0x343c44,ground:0x182630},
+ {name:'RUE LUMIÈRE',short:'RUE LUMIÈRE',type:'rue',desc:'Warm lamps, close buildings and café streets.',day:0xb6a99a,night:0x594955,road:0x49434a,ground:0x27232a},
+ {name:'PALM HEIGHTS',short:'PALM HEIGHTS',type:'palm',desc:'Tall palms, hillside homes and a coastal climb.',day:0xa4b5a2,night:0x35534f,road:0x414747,ground:0x555342},
+ {name:'CHRISTMAS VILLAGE',short:'CHRISTMAS',type:'christmas',desc:'Snow dust, fir trees and festive lights.',day:0xb6c8d3,night:0x263648,road:0x48535d,ground:0xaeb9c2}
+];
+const spotDecorGroups=[];
+function makeLocationDecor(){
+ const neon=mat(0x69e8ff,.3,.1,{emissive:0x147e9e,emissiveIntensity:1.4});
+ const warm=mat(0xffc46a,.35,.1,{emissive:0x9a501b,emissiveIntensity:1.2});
+ const concrete=mat(0x555f68,.88,.12),glass=mat(0x283c50,.23,.45,{emissive:0x102e50,emissiveIntensity:.75});
+ rideSpots.forEach((spot,index)=>{
+  const root=new THREE.Group();root.name='SPOT_'+spot.short.replace(/[^A-Z0-9]/g,'_');root.visible=index===locationIndex;scene.add(root);spotDecorGroups.push(root);
+  if(spot.type==='beach'||spot.type==='cliffs')for(const side of [-1,1]){const water=new THREE.Mesh(new THREE.PlaneGeometry(92,100000),mat(spot.type==='beach'?0x247e9a:0x1d536d,.22,.3,{emissive:0x0a2936,emissiveIntensity:.3}));water.rotation.x=-Math.PI/2;water.position.set(side*100,-.16,0);root.add(water);}
+  for(let z=-1080;z<=1080;z+=180){const piece=new THREE.Group();piece.position.z=z;root.add(piece);worldGlbInstances.push({model:piece,baseZ:z});const s=spot.type;
+   if(s==='underpass'){for(const side of [-1,1])addBox(piece,1.15,8.4,1.2,side*24,4.1,0,concrete);addBox(piece,50,1.1,1.6,0,8.5,0,concrete);for(const x of [-18,-9,0,9,18])addBox(piece,1.5,.12,.8,x,7.8,0,warm);}
+   if(s==='beach'||s==='palm'){for(const side of [-1,1]){const x=side*(s==='beach'?31:34),height=5+(Math.abs(z/180)%3);addTube(piece,[x,0,0],[x,height,0],.24,mat(0x60452f));for(let j=0;j<5;j++){const a=j*Math.PI*2/5;const leaf=new THREE.Mesh(new THREE.ConeGeometry(.45,3.2,5),mat(0x3e7854));leaf.position.set(x+Math.sin(a)*1.2,height-.2+Math.cos(a)*.4,Math.cos(a)*1.2);leaf.rotation.set(.2,0,Math.PI/2-Math.cos(a)*.45);piece.add(leaf);}}}
+   if(s==='cliffs'){for(const side of [-1,1]){const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),mat(z%2?0x80645b:0x9a7464,.98));rock.position.set(side*(43+(z%3)*2),3.2,0);rock.scale.set(10,7,12);piece.add(rock);const ledge=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),mat(0x574e48,.98));ledge.position.set(side*35,1.2,0);ledge.scale.set(4,1.2,12);piece.add(ledge);}}
+   if(s==='downtown'||s==='rue'){for(const side of [-1,1]){const x=side*(s==='rue'?31:48),h=s==='rue'?15:28+(Math.abs(z/180)%3)*8;addBox(piece,14,h,34,x,h/2,0,s==='rue'?concrete:glass);addBox(piece,14,1.3,34,x,h+0.2,0,side<0?warm:neon);for(let row=1;row<4;row++)for(let col=-1;col<=1;col++)addBox(piece,1.1,1.6,.08,x+col*3,row*3,side*17,side<0?warm:neon);}}
+   if(s==='highway'){for(const side of [-1,1]){addBox(piece,.3,1.05,180,side*21,1,0,mat(0x9aa7ad,.35,.75));addBox(piece,.4,.35,180,side*21,1.55,0,mat(0xc2cbd0,.28,.76));}if(Math.round(z/180)%2===0){for(const side of [-1,1])addBox(piece,.5,7,.6,side*19,3.5,0,concrete);addBox(piece,40,.7,1.4,0,7,0,concrete);addBox(piece,9,2.2,.1,0,5.6,.8,neon);}}
+   if(s==='doku'){for(const side of [-1,1]){const x=side*31;addBox(piece,2,9,2,x,4.5,0,glass);addBox(piece,12,.75,2,x/2,9,0,neon);addBox(piece,7,22,26,side*55,11,0,glass);for(let y=3;y<20;y+=4)addBox(piece,7,.18,.12,side*55,y,13,neon);}}
+   if(s==='christmas'){for(const side of [-1,1]){const x=side*(27+(Math.abs(z/180)%2)*4);for(let tier=0;tier<3;tier++){const tree=new THREE.Mesh(new THREE.ConeGeometry(2.1-tier*.38,3.4,7),mat(tier===1?0x295d4d:0x1f493d));tree.position.set(x,1.6+tier*2.2,0);piece.add(tree);}for(let j=0;j<4;j++){const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),mat([0xe84853,0x57d9ed,0xffd257,0xf3f2ee][j],.3,.1,{emissive:[0x7b1015,0x126977,0x79600a,0x6e7d85][j],emissiveIntensity:1.3}));bulb.position.set(x-1.35+j*.9,1.5+j*1.1,.9);piece.add(bulb);}}}
+  }
+ });
+}
+makeLocationDecor();
 
 // -----------------------------------------------------------------------------
 // Bike catalog and persistent customization / upgrades.
 // -----------------------------------------------------------------------------
 const bikes=[
- {name:'VOLT X PRO',kind:'FREERIDE',description:'Balanced electric freeride chassis',power:86,top:72,handling:92,color:'#caff38'},
- {name:'RAVEN MX-E',kind:'MOTOCROSS',description:'Light frame, quick turn-in and long travel',power:82,top:66,handling:98,color:'#338cff'},
- {name:'NIGHTSHIFT 900',kind:'STREET',description:'High torque street and park build',power:96,top:84,handling:84,color:'#ff5269'},
- {name:'DUST DEVIL',kind:'ENDURO',description:'Soft suspension for rocky trail lines',power:88,top:76,handling:94,color:'#ff9d45'},
- {name:'APEX FREERIDE',kind:'FREERIDE',description:'Light, responsive technical stunt setup',power:90,top:80,handling:97,color:'#b88aff'},
- {name:'TITAN 72',kind:'BIG AIR',description:'Stable jump platform with a heavy chassis',power:100,top:88,handling:78,color:'#f08a37'},
- {name:'PHANTOM X',kind:'URBAN',description:'Compact city stunt machine',power:94,top:82,handling:95,color:'#aab5c0'},
- {name:'NEON WRAITH',kind:'PROTOTYPE',description:'Fast custom build with sharp response',power:100,top:93,handling:88,color:'#24d9d2'}
+ {name:'STARK VARG MX1',kind:'E-MOTOCROSS',description:'Meshy Varg build · high torque freestyle setup',power:100,top:93,handling:94,color:'#ef4638'},
+ {name:'SUR-RON LIGHT BEE X',kind:'E-DIRT',description:'Quick, light wheelie and street-trail setup',power:78,top:72,handling:98,color:'#caff38'},
+ {name:'SUR-RON ULTRA BEE',kind:'E-ENDURO',description:'Stable chassis for longer jumps and trails',power:88,top:78,handling:91,color:'#f2a13c'},
+ {name:'TALARIA STING R MX4',kind:'E-DIRT',description:'Responsive midweight setup for combo runs',power:84,top:75,handling:95,color:'#8873ff'},
+ {name:'E RIDE PRO SS 3.0',kind:'E-MOTOCROSS',description:'Fast launch and big-air handling',power:94,top:86,handling:90,color:'#47dff1'},
+ {name:'SEGWAY X260',kind:'E-DIRT',description:'Compact and nimble urban setup',power:76,top:68,handling:99,color:'#e9edf0'},
+ {name:'RAWRR MANTIS X',kind:'E-FREERIDE',description:'Punchy acceleration for freestyle tricks',power:90,top:82,handling:92,color:'#ff673e'},
+ {name:'ZERO FXE',kind:'E-STREET',description:'Street-focused balance and high speed',power:92,top:89,handling:87,color:'#d3dae1'}
 ];
 const custom={frame:saved.frame||'#caff38',hub:saved.hub||'#aebbc4',rim:saved.rim||'#caff38',glow:saved.glow||'#caff38',helmet:saved.helmet||'#17232e',outfit:saved.outfit||'#263645',voltage:saved.voltage||0,torque:saved.torque||1,brake:saved.brake||1,balance:saved.balance||1};
 let bikeIndex=Math.min(saved.bikeIndex||0,bikes.length-1);
@@ -403,8 +462,9 @@ function updateBikeMaterials(){for(const m of frameMeshes)m.material.color.set(c
 async function loadBikeGLB(){
  const token=++bikeModelLoadToken,asset=bikeGlbAssets[bikeGlbMap[bikeIndex]??0];
  try{
-  const gltf=await getGLB(asset.url);if(token!==bikeModelLoadToken)return;
+  const gltf=await getBikeGLB(asset);if(token!==bikeModelLoadToken)return;
   const model=gltf.scene.clone(true);model.name='MOHAMMAD_STUNTERS_REAL_BIKE_GLB';
+  if(asset.rotationY)model.rotation.y=asset.rotationY;model.updateMatrixWorld(true);
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){const materials=Array.isArray(o.material)?o.material:[o.material];for(const m of materials){m.envMapIntensity=1.15;if(m.roughness!==undefined)m.roughness=Math.min(.92,Math.max(.22,m.roughness));}}}});
   const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
   if(!isFinite(size.z)||Math.max(size.x,size.z)<.1)throw new Error('3D bike model has invalid dimensions');
@@ -418,7 +478,7 @@ async function loadBikeGLB(){
   bike.children.forEach(child=>{if(child!==riderRoot&&child!==activeGlbRider&&child!==wrap&&!child.isLight&&child!==headlight?.target)child.visible=false;});
   const msg='3D GLB LOADED · '+asset.name;$('bikeInfo').textContent=msg+' · '+bikes[bikeIndex].description;
   console.info('[MOHAMMAD STUNTERS] Loaded CC0 GLB:',asset.name,'bounds',size,'separate wheel parts',!!activeGlbWheels.front,!!activeGlbWheels.rear);
- }catch(err){if(token===bikeModelLoadToken){console.warn('[MOHAMMAD STUNTERS] GLB load failed; keeping detailed procedural bike.',asset.url,err);$('bikeInfo').textContent=bikes[bikeIndex].kind+' · Procedural bike fallback (GLB source unavailable)';}}
+ }catch(err){if(token===bikeModelLoadToken){console.warn('[MOHAMMAD STUNTERS] Bike GLB did not load; keeping detailed procedural bike.',asset.url||asset.baseUrl,err);$('bikeInfo').textContent=bikes[bikeIndex].kind+' · Procedural bike fallback (GLB source unavailable)';}}
 }
 buildBike();
 
@@ -590,14 +650,14 @@ const keys=Object.create(null),pressed=Object.create(null);let yaw=0,wheelieAngl
 const bikePos=new THREE.Vector3(0,0,-8),velocity=new THREE.Vector3(),forward=new THREE.Vector3(0,0,1),cameraShake= new THREE.Vector3();
 // Physical suspension travel and independent wheel angular velocity state.
 let frontTravel=0,rearTravel=0,frontTravelVel=0,rearTravelVel=0,frontWheelOmega=0,rearWheelOmega=0,physicsLastSpeed=0;let lastFrame=performance.now(),lastNearMiss=0,stuntTimer=0;
-function persist(){storage.write({bikeIndex,frame:custom.frame,hub:custom.hub,rim:custom.rim,glow:custom.glow,helmet:custom.helmet,outfit:custom.outfit,voltage:custom.voltage,torque:custom.torque,brake:custom.brake,balance:custom.balance,best,cash,assist:assist*100,volume:volume*100,fov:camera.fov});}
+function persist(){storage.write({bikeIndex,locationIndex,frame:custom.frame,hub:custom.hub,rim:custom.rim,glow:custom.glow,helmet:custom.helmet,outfit:custom.outfit,voltage:custom.voltage,torque:custom.torque,brake:custom.brake,balance:custom.balance,best,cash,assist:assist*100,volume:volume*100,fov:camera.fov,viewMode});}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1500);}
 function saveScore(){best=Math.max(best,score);$('bestScore').textContent=String(best).padStart(6,'0');persist();}
 function award(points,label){points=Math.round(points*comboMult);score+=points;trickCount++;comboMult=Math.min(8,comboMult+.18);comboClock=4.2;$('score').textContent=String(score).padStart(6,'0');$('comboTop').textContent='x'+comboMult.toFixed(1);$('trickText').textContent=label+'  +'+points+' style';toast(label+'  +'+points);saveScore();if(activeEvent==='combo'&&points>=800)finishEvent(true,'Combo Master complete.');}
 function setMode(index){modeIndex=(index+3)%3;const m=modes[modeIndex];$('modeText').textContent=m.name;$('modeNext').textContent='MODE: '+m.name;toast(m.name+' MODE');}
 function toggleTC(){traction=!traction;$('tcText').textContent=traction?'ON':'OFF';$('tcToggle').textContent='TC: '+(traction?'ON':'OFF');toast('TRACTION CONTROL '+(traction?'ON':'OFF'));}
 function changeCamera(n){cameraMode=0;for(const [id,i] of [['camChase',0],['camLow',0],['camGoPro',0]])if($(id))$(id).classList.toggle('active',i===0);}
-function setNight(on){lightsOn=on;scene.background.set(on?0x657b8e:0xa9c0cf);scene.fog.color.set(on?0x657b8e:0xa9c0cf);scene.fog.density=on?.00058:.00032;moonSun.intensity=on?2.5:3.8;hemi.intensity=on?1.9:2.65;fillLight.intensity=on?1.15:1.7;lampBulbs.forEach(b=>b.material.color.set(on?0xffd18b:0xfff0cf));$('lightsBtn').classList.toggle('active',on);$('lightsBtn').textContent=on?'DUSK LIGHTS':'BRIGHT CITY';}
+function setNight(on){lightsOn=on;const spot=rideSpots[locationIndex]||rideSpots[0],sky=on?spot.night:spot.day;scene.background.set(sky);scene.fog.color.set(sky);scene.fog.density=(spot.type==='underpass'?.00046:.00032)+(on?.00026:0);moonSun.intensity=on?2.5:3.8;hemi.intensity=on?1.9:2.65;fillLight.intensity=on?1.15:1.7;lampBulbs.forEach(b=>b.material.color.set(on?0xffd18b:0xfff0cf));$('lightsBtn').classList.toggle('active',on);$('lightsBtn').textContent=on?'DUSK LIGHTS':'BRIGHT CITY';}
 let returnToPause=false;function openModal(id){returnToPause=paused&&$('pauseModal').classList.contains('show');closeModals();paused=true;$(id).classList.add('show');}
 function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));}
 function openPause(){if(!started||crashed)return;paused=true;closeModals();$('pauseModal').classList.add('show');$('pauseStats').textContent='Session score: '+score.toLocaleString()+' · Best: '+best.toLocaleString()+' · Tricks: '+trickCount;}
@@ -610,6 +670,9 @@ function bail(reason){if(crashed)return;crashed=true;crashTimer=0;slowMo=.24;com
 // -----------------------------------------------------------------------------
 function renderGarage(){const grid=$('bikeGrid');grid.innerHTML='';bikes.forEach((b,i)=>{const el=document.createElement('button');el.className='bike-card'+(i===bikeIndex?' selected':'');el.innerHTML='<div class="bike-glyph">◉</div><strong>'+b.name+'</strong><small>'+b.kind+' · '+b.top+' MPH<br>'+b.description+'</small>';el.querySelector('.bike-glyph').style.color=b.color;el.onclick=()=>{bikeIndex=i;buildBike();renderGarage();updateBikeLabel();persist();};grid.appendChild(el);});}
 function updateBikeLabel(){$('bikeName').textContent=bikes[bikeIndex].name;$('bikeInfo').textContent=bikes[bikeIndex].kind+' · '+bikes[bikeIndex].description;}
+function setViewMode(value){viewMode=value==='3d'?'3d':'2d';$('view2dBtn').classList.toggle('active',viewMode==='2d');$('view3dBtn').classList.toggle('active',viewMode==='3d');$('viewToggle').textContent='VIEW: '+viewMode.toUpperCase();$('hud').dataset.view=viewMode==='2d'?'2D WHEELIE / SIDE VIEW':'3D FREERIDE / CHASE CAM';persist();}
+function renderSpotPicker(){const grid=$('spotGrid');grid.innerHTML='';rideSpots.forEach((spot,i)=>{const button=document.createElement('button');button.className='spot-card'+(i===locationIndex?' selected':'');button.innerHTML='<span class="spot-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+spot.name+'</strong><small>'+spot.desc+'</small></span>';button.onclick=()=>setLocation(i);grid.appendChild(button);});}
+function setLocation(index){locationIndex=(index+rideSpots.length)%rideSpots.length;const spot=rideSpots[locationIndex];spotDecorGroups.forEach((group,i)=>group.visible=i===locationIndex);mats.asphalt.color.set(spot.road);mats.sidewalk.color.set(spot.ground);scene.fog.density=spot.type==='underpass'?.00072:.00038;setNight(lightsOn);$('spotOpen').textContent='SPOT: '+spot.short;$('zoneName').textContent=spot.name+' / '+spot.desc;$('menuSpotLabel').textContent='CURRENT SPOT / '+spot.name;$('spotCurrent').textContent='CURRENT SPOT / '+spot.name;renderSpotPicker();persist();}
 function syncGarage(){for(const [id,key] of [['frameColor','frame'],['hubColor','hub'],['rimColor','rim'],['glowColor','glow'],['helmetColor','helmet'],['outfitColor','outfit']])$(id).value=custom[key];for(const [id,key] of [['voltageUpgrade','voltage'],['torqueUpgrade','torque'],['brakeUpgrade','brake'],['balanceUpgrade','balance']])$(id).value=custom[key];$('voltageOut').textContent=(72+custom.voltage*6)+'V';$('torqueOut').textContent='LEVEL '+custom.torque;$('brakeOut').textContent='LEVEL '+custom.brake;$('balanceOut').textContent='LEVEL '+custom.balance;}
 for(const [id,key] of [['frameColor','frame'],['hubColor','hub'],['rimColor','rim'],['glowColor','glow'],['helmetColor','helmet'],['outfitColor','outfit']])$(id).addEventListener('input',e=>{custom[key]=e.target.value;buildBike();});
 for(const [id,key] of [['voltageUpgrade','voltage'],['torqueUpgrade','torque'],['brakeUpgrade','brake'],['balanceUpgrade','balance']])$(id).addEventListener('input',e=>{custom[key]=Number(e.target.value);syncGarage();});
@@ -646,10 +709,10 @@ document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key
 // UI wiring and saved settings.
 // -----------------------------------------------------------------------------
 function showGarage(){renderGarage();syncGarage();openModal('garageModal');}
-$('garageOpen').onclick=showGarage;$('menuGarage').onclick=showGarage;$('eventsOpen').onclick=()=>openModal('eventsModal');$('pauseOpen').onclick=openPause;$('menuControls').onclick=()=>openModal('controlsModal');
+$('garageOpen').onclick=showGarage;$('menuGarage').onclick=showGarage;$('spotOpen').onclick=()=>openModal('spotsModal');$('menuSpots').onclick=()=>openModal('spotsModal');$('eventsOpen').onclick=()=>openModal('eventsModal');$('pauseOpen').onclick=openPause;$('menuControls').onclick=()=>openModal('controlsModal');
 $('startRide').onclick=()=>{started=true;paused=false;$('mainMenu').classList.add('hidden');initAudio();};
 $('pauseOpen').onclick=openPause;$('pauseRide')?.addEventListener('click',openPause);$('resumeRide').onclick=resume;$('pauseGarage').onclick=showGarage;$('pauseEvents').onclick=()=>openModal('eventsModal');$('quitRide').onclick=()=>{resume();started=false;$('mainMenu').classList.remove('hidden');};$('resetRide').onclick=()=>crashed?resetBike():(bikePos.set(0,0,bikePos.z),velocity.set(0,0,0),yaw=0,wheelieAngle=0,stoppieAngle=0,toast('RIDE RESET'));
-$('modeNext').onclick=()=>setMode(modeIndex+1);$('tcToggle').onclick=toggleTC;$('camChase').onclick=()=>changeCamera(0);$('camLow').onclick=()=>changeCamera(1);$('camGoPro').onclick=()=>changeCamera(2);$('lightsBtn').onclick=()=>setNight(!lightsOn);
+$('modeNext').onclick=()=>setMode(modeIndex+1);$('tcToggle').onclick=toggleTC;$('viewToggle').onclick=()=>setViewMode(viewMode==='2d'?'3d':'2d');$('view2dBtn').onclick=()=>setViewMode('2d');$('view3dBtn').onclick=()=>setViewMode('3d');$('camChase').onclick=()=>changeCamera(0);$('camLow').onclick=()=>changeCamera(1);$('camGoPro').onclick=()=>changeCamera(2);$('lightsBtn').onclick=()=>setNight(!lightsOn);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeModals();paused=returnToPause;if(paused)$('pauseModal').classList.add('show');returnToPause=false;});
 $('fovSlider').value=saved.fov||72;$('volumeSlider').value=saved.volume??65;$('assistSlider').value=saved.assist??65;
 function updatePauseControls(){camera.fov=Number($('fovSlider').value);camera.updateProjectionMatrix();volume=Number($('volumeSlider').value)/100;assist=Number($('assistSlider').value)/100;$('fovOut').textContent=camera.fov+'°';$('volumeOut').textContent=Math.round(volume*100)+'%';$('assistOut').textContent=Math.round(assist*100)+'%';if(masterGain)masterGain.gain.setTargetAtTime(soundOn?volume:0,audio.currentTime,.08);}
@@ -666,49 +729,24 @@ function finishEvent(won,message){if(!activeEvent)return;const type=activeEvent,
 function updateRider(dt){if(glbRiderMixer){glbRiderMixer.update(dt);if(activeGlbRider){if(activeTrick==='NONE'){setGLBRiderAnimation(grounded?'ride':'air');activeGlbRider.rotation.z=THREE.MathUtils.damp(activeGlbRider.rotation.z,0,4,dt);activeGlbRider.rotation.x=THREE.MathUtils.damp(activeGlbRider.rotation.x,-wheelieAngle*.18,4,dt);}else activeGlbRider.rotation.x=THREE.MathUtils.damp(activeGlbRider.rotation.x,-wheelieAngle*.12,4,dt);}}if(!riderParts.torso)return;const p=riderParts,rideBob=Math.sin(performance.now()*.012)*Math.min(.025,Math.abs(velocity.z)*.0007);if(activeTrick==='NONE'||trickClock<=0){p.torso.position.y=THREE.MathUtils.damp(p.torso.position.y,1.68+rideBob,7,dt);p.torso.rotation.x=THREE.MathUtils.lerp(p.torso.rotation.x,-wheelieAngle*.3+rideBob*.8,dt*4);p.leftArm.rotation.x=THREE.MathUtils.lerp(p.leftArm.rotation.x,Math.sin(performance.now()*.006)*.025,dt*4);p.rightArm.rotation.x=THREE.MathUtils.lerp(p.rightArm.rotation.x,Math.sin(performance.now()*.006+.3)*.025,dt*4);p.leftLeg.rotation.x=THREE.MathUtils.lerp(p.leftLeg.rotation.x,0,dt*4);p.rightLeg.rotation.x=THREE.MathUtils.lerp(p.rightLeg.rotation.x,0,dt*4);p.torso.rotation.z=THREE.MathUtils.lerp(p.torso.rotation.z,-roll*.35,dt*4);p.head.rotation.z=THREE.MathUtils.lerp(p.head.rotation.z,roll*.22,dt*4);}else trickClock-=dt;if(crashed){p.torso.rotation.x=1.1+Math.sin(performance.now()*.02)*.2;p.leftArm.rotation.z=1.4;p.rightArm.rotation.z=-1.4;p.leftLeg.rotation.x=1;p.rightLeg.rotation.x=-.8;}}
 function updateMiniMap(){const canvas=$('minimap'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#111c25';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff19';for(let x=0;x<6;x++){ctx.beginPath();ctx.moveTo(x*w/5,0);ctx.lineTo(x*w/5,h);ctx.stroke();}for(let z=0;z<5;z++){ctx.beginPath();ctx.moveTo(0,z*h/4);ctx.lineTo(w,z*h/4);ctx.stroke();}ctx.fillStyle='#caff38';ctx.fillRect(w/2-3,h/2-3,6,6);ctx.strokeStyle='#caff38';ctx.beginPath();ctx.moveTo(w/2,h/2);ctx.lineTo(w/2+Math.sin(yaw)*17,h/2+Math.cos(yaw)*17);ctx.stroke();traffic.forEach(c=>{const dx=(c.group.position.x-bikePos.x)*3.2,dz=(c.group.position.z-bikePos.z)*.12;if(Math.abs(dx)<w/2&&Math.abs(dz)<h/2){ctx.fillStyle='#ff9861';ctx.fillRect(w/2+dx-2,h/2-dz-2,4,4);}});}
 function updateCamera(dt,now){
- // Locked profile camera: keep the electric bike broadside so its frame, forks,
- // chain, shocks, hubs, spokes, brake rotors and rider pose remain readable.
  const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const target=bikePos.clone().add(new THREE.Vector3(0,1.30,0));
- const desired=bikePos.clone().addScaledVector(side,6.25).add(new THREE.Vector3(0,2.05,0));
- const shake=crashed?Math.sin(now*.045)*.13:Math.max(0,Math.sin(now*.03)*.003*Math.abs(velocity.z)/25);
- desired.y+=crashed?Math.sin(now*.03)*.12:0;desired.x+=shake;
- camera.fov=innerWidth<700?38:34;camera.updateProjectionMatrix();
- camera.position.lerp(desired,1-Math.exp(-dt*(crashed?8:7.5)));camera.lookAt(target);
-}
-function updateBikeVisual(dt,now,steer){
- // Independent front/rear spring-damper suspension reacts to braking, drive,
- // landing impact and road vibration rather than simply bobbing the whole bike.
- const speed=velocity.dot(forward),longitudinalAccel=(speed-physicsLastSpeed)/Math.max(dt,.001);physicsLastSpeed=speed;
- const frontLoad=THREE.MathUtils.clamp(-longitudinalAccel*.010+stoppieAngle*.16+(grounded?0:Math.max(0,-velocity.y)*.004),-.035,.19);
- const rearLoad=THREE.MathUtils.clamp(longitudinalAccel*.008+wheelieAngle*.10+(grounded?0:Math.max(0,-velocity.y)*.003),-.025,.16);
- const roadBuzz=grounded?(Math.sin(now*.018+bikePos.z*.7)*.008+Math.sin(now*.031+bikePos.z*1.4)*.004):0;
- const spring=(value,rate,target,k,damping)=>{rate+=(target-value)*k*dt;rate*=Math.exp(-damping*dt);value+=rate*dt;return [value,rate];};
- [frontTravel,frontTravelVel]=spring(frontTravel,frontTravelVel,frontLoad+roadBuzz,72,13);
- [rearTravel,rearTravelVel]=spring(rearTravel,rearTravelVel,rearLoad+roadBuzz*.8,64,12);
- frontTravel=THREE.MathUtils.clamp(frontTravel,-.025,.20);rearTravel=THREE.MathUtils.clamp(rearTravel,-.02,.17);
- if(wheelGroups[0])wheelGroups[0].position.y=.57-rearTravel;
- if(wheelGroups[1])wheelGroups[1].position.y=.57-frontTravel;
- // Motor torque drives the rear wheel; the front wheel free-rolls at road speed.
- const wheelRadius=.57,throttleNow=keys.KeyD||keys.ArrowRight,brakeNow=keys.KeyA||keys.ArrowLeft;
- const driveTorque=throttleNow&&battery>0?(boost>0&&(keys.ShiftLeft||keys.ShiftRight)?24:16):0;
- rearWheelOmega+=(driveTorque/1.7-rearWheelOmega*.45)*dt;
- const targetOmega=speed/wheelRadius;
- rearWheelOmega=THREE.MathUtils.damp(rearWheelOmega,targetOmega+(driveTorque?Math.min(5,driveTorque*.08):0),driveTorque?2.2:7,dt);
- frontWheelOmega=THREE.MathUtils.damp(frontWheelOmega,targetOmega,9,dt);
- if(brakeNow){rearWheelOmega=THREE.MathUtils.damp(rearWheelOmega,0,3.8,dt);frontWheelOmega=THREE.MathUtils.damp(frontWheelOmega,0,4.5,dt);}
- bike.position.copy(bikePos);bike.rotation.order='YXZ';stuntLean=THREE.MathUtils.damp(stuntLean,activeTrick==='TABLETOP' ? .46 : activeTrick==='WHIP' ? -.58 : activeTrick==='TURNDOWN' ? .42 : activeTrick==='BIKE SURF' ? .20 : 0,5.5,dt);bike.rotation.set(crashed?1.3:(grounded?-(wheelieAngle-stoppieAngle):pitch),yaw+(grounded?0:airSpin*.08),crashed?Math.sin(now*.02)*.5:(grounded?-steer*.13:roll)+stuntLean);
- if(wheelGroups[0])wheelGroups[0].rotation.x+=rearWheelOmega*dt;
- if(wheelGroups[1])wheelGroups[1].rotation.x+=frontWheelOmega*dt;
- if(activeGlbWheels.rear)activeGlbWheels.rear.rotation.x+=rearWheelOmega*dt;
- if(activeGlbWheels.front)activeGlbWheels.front.rotation.x+=frontWheelOmega*dt;
- if(activeGlbFork){const p=activeGlbFork.position;if(activeGlbFork.userData.baseY===undefined)activeGlbFork.userData.baseY=p.y;activeGlbFork.position.y=activeGlbFork.userData.baseY-frontTravel;}
- updateRider(dt);if(underglow)underglow.intensity=crashed?0:(lightsOn?2:1.2);if(headlight)headlight.intensity=lightsOn?38:10;
+ const target=bikePos.clone().add(new THREE.Vector3(0,1.3,0));
+ if(viewMode==='2d'){
+  const aspect=innerWidth/innerHeight,height=Math.max(4.2,3.25/aspect),width=height*aspect;
+  camera2D.left=-width/2;camera2D.right=width/2;camera2D.top=height/2;camera2D.bottom=-height/2;camera2D.updateProjectionMatrix();
+  const desired=bikePos.clone().addScaledVector(side,9.5).add(new THREE.Vector3(0,2.7,0));
+  camera2D.position.lerp(desired,1-Math.exp(-dt*(crashed?8:7.5)));camera2D.lookAt(target);return;
+ }
+ const forward=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));
+ const desired=bikePos.clone().addScaledVector(side,4.6).addScaledVector(forward,-5.4).add(new THREE.Vector3(0,2.8,0));
+ const chaseTarget=bikePos.clone().addScaledVector(forward,1.8).add(new THREE.Vector3(0,1.15,0));
+ camera.fov=innerWidth<700?48:42;camera.updateProjectionMatrix();
+ camera.position.lerp(desired,1-Math.exp(-dt*(crashed?8:5.8)));camera.lookAt(chaseTarget);
 }
 function updateUI(horizontal){$('speed').innerHTML=Math.round(horizontal*2.23694)+' <small>MPH</small>';$('cash').textContent='$'+cash.toLocaleString();$('batteryText').textContent=Math.round(battery)+'%';$('batteryGauge').style.width=battery+'%';$('boostText').textContent=Math.round(boost)+'%';$('boostGauge').style.width=boost+'%';$('angleText').textContent=Math.round(wheelieAngle*180/Math.PI)+'°';$('modeText').textContent=modes[modeIndex].name;$('tcText').textContent=traction?'ON':'OFF';$('comboTop').textContent='x'+comboMult.toFixed(1);}
-function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(!started){bike.position.set(0,.05,0);bike.rotation.y=0;camera.position.lerp(new THREE.Vector3(6.25,3.35,0),.06);camera.lookAt(0,1.3,0);}renderer.render(scene,camera);return;}
+function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFrame)/1000,.035);lastFrame=now;if(paused||!started){if(!started){bike.position.set(0,.05,0);bike.rotation.y=0;updateCamera(Math.max(dt,.016),now);}renderer.render(scene,viewMode==='2d'?camera2D:camera);return;}
  if(crashed){crashTimer+=dt;if(crashTimer>3.2){crashed=false;resetBike();}dt*=slowMo;}
- const b=bikes[bikeIndex],boosting=(keys.ShiftLeft||keys.ShiftRight)&&boost>0&&(keys.KeyD||keys.ArrowRight),throttle=keys.KeyD||keys.ArrowRight,brake=keys.KeyA||keys.ArrowLeft,steer=(keys.KeyL?1:0)-(keys.KeyJ?1:0);const m=modes[modeIndex];
+ const b=bikes[bikeIndex],boosting=(keys.ShiftLeft||keys.ShiftRight)&&boost>0&&(keys.KeyD||keys.ArrowRight),throttle=keys.KeyD||keys.ArrowRight,brake=keys.KeyA||keys.ArrowLeft,steer=viewMode==='2d'?0:(keys.KeyL?1:0)-(keys.KeyJ?1:0);const m=modes[modeIndex];
  if(comboClock>0){comboClock-=dt;if(comboClock<=0){comboMult=1;$('comboTop').textContent='x1.0';}}
  if(trickClock<=0&&activeTrick!=='NONE'&&activeTrick!=='BAIL'){activeTrick='NONE';$('activeTrick').textContent='NONE';if(activeGlbRider){setGLBRiderAnimation(grounded?'ride':'air');activeGlbRider.rotation.z=0;}resetRiderPose();}
  if(boosting)boost=Math.max(0,boost-31*dt);else boost=Math.min(100,boost+11*dt);
@@ -723,6 +761,7 @@ function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFr
  yaw+=steer*dt*(.65+Math.min(1,speed/25)*1.3)*(speed>=0?1:-1);const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));velocity.addScaledVector(side,-velocity.dot(side)*Math.min(1,dt*(traction?2.5:1.1)));velocity.addScaledVector(side,steer*(traction?1.1:2.4)*dt*Math.min(1,speed/12));
  // Wheelie angular inertia: space lifts the front, assist damps the wobble near balance point.
  const wheelieInput=keys.Space||keys.ArrowUp;const terrain=terrainAt(bikePos.x,bikePos.z);if(grounded&&!crashed){const lifting=wheelieInput&&throttle&&speed>1.2;const wheelieTarget=lifting?(keys.ArrowDown ? 0.20 : 0.73):0;wheelieVel+=((wheelieTarget-wheelieAngle)*14-wheelieVel*7)*dt;if(lifting)wheelieSeconds+=dt;else wheelieSeconds=Math.max(0,wheelieSeconds-dt*.6);wheelieAngle+=wheelieVel*dt;if(brake&&speed>8){stoppieVel+=(.75-stoppieAngle*2.7)*dt;stoppieSeconds+=dt;if(throttle)stoppieVel-=.55*dt;}else{stoppieVel+=(-stoppieAngle*3)*dt;stoppieSeconds=Math.max(0,stoppieSeconds-dt);}stoppieVel*=Math.max(0,1-(2+custom.brake*.25)*dt);stoppieAngle+=stoppieVel*dt;}else{wheelieAngle*=Math.max(0,1-.15*dt);stoppieAngle*=Math.max(0,1-.2*dt);}
+ if(viewMode==='2d'){bikePos.x=THREE.MathUtils.damp(bikePos.x,0,8,dt);velocity.x=THREE.MathUtils.damp(velocity.x,0,8,dt);yaw=THREE.MathUtils.damp(yaw,0,9,dt);}
  // Ground contact and ramp launch.
  const slope=terrainSlope(bikePos.x,bikePos.z);if(grounded){bikePos.y=terrain;if(slope>.13&&speed>8){velocity.y=Math.max(velocity.y,speed*slope*.65);grounded=false;airTime=0;}else velocity.y=0;}else{velocity.y-=18.5*dt;airTime+=dt;if(keys.Space)velocity.y+=2.2*dt;pitch+=(keys.KeyE?1:0)*1.8*dt-(keys.KeyQ?1:0)*1.8*dt;airSpin+=steer*dt*1.7;roll=THREE.MathUtils.damp(roll,steer*.4,.8,dt);}
  // Loop-out, travel, collision, and landing.
@@ -739,15 +778,15 @@ function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-lastFr
  updateBikeVisual(dt,now,steer);updateWorldGLBLoop();traffic.forEach(car=>{if(car.glbWheels)car.glbWheels.forEach(w=>{w.rotation.x+=car.speed*dt/.34;});});updateCamera(dt,now);updateUI(Math.hypot(velocity.x,velocity.z));
  // Update particle buffers and expire particles.
  for(let i=0;i<particleCount;i++){if(particleLife[i]>0){particleLife[i]-=dt;particlePositions[i*3]+=particleVel[i].x*dt;particlePositions[i*3+1]+=particleVel[i].y*dt;particlePositions[i*3+2]+=particleVel[i].z*dt;particleVel[i].y-=2.2*dt;}else particlePositions[i*3+1]=-100;}particleGeo.attributes.position.needsUpdate=true;
- if(Math.floor(now/220)%2===0)updateMiniMap();renderer.render(scene,camera);
+ if(Math.floor(now/220)%2===0)updateMiniMap();renderer.render(scene,viewMode==='2d'?camera2D:camera);
 }
 
 // Boot, respawn, pause, save and resize.
-$('resetRide').title='Reset the bike (press R after a crash)';$('modeNext').title='Cycle Eco, Sport and 500 MPH Modded mode';$('tcToggle').title='Toggle traction control';$('startRide').onclick=()=>{started=true;paused=false;$('mainMenu').classList.add('hidden');initAudio();};
+$('resetRide').title='Reset the bike (press R after a crash)';$('modeNext').title='Cycle Eco, Sport and 500 MPH Modded mode';$('tcToggle').title='Toggle traction control';$('viewToggle').title='Switch between 2D wheelie and 3D freeride';$('startRide').onclick=()=>{started=true;paused=false;$('mainMenu').classList.add('hidden');initAudio();};
 // Start menu buttons must keep garage/menu state consistent.
 $('menuGarage').onclick=()=>{showGarage();};$('garageOpen').onclick=showGarage;$('eventsOpen').onclick=()=>openModal('eventsModal');
 $('quitRide').onclick=()=>{closeModals();paused=false;started=false;$('mainMenu').classList.remove('hidden');};
-setNight(false);changeCamera(0);setMode(1);$('tcToggle').textContent='TC: ON';$('cash').textContent='$'+cash.toLocaleString();$('bestScore').textContent=String(best).padStart(6,'0');updateBikeLabel();persist();
+renderSpotPicker();setLocation(locationIndex);setNight(false);changeCamera(0);setMode(1);$('tcToggle').textContent='TC: ON';$('cash').textContent='$'+cash.toLocaleString();$('bestScore').textContent=String(best).padStart(6,'0');updateBikeLabel();setViewMode(viewMode);persist();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));});
 requestAnimationFrame(animate);
 </script>
